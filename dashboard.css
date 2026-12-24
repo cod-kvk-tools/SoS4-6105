@@ -24,17 +24,17 @@ p,summary {line-height:1.5;color:var(--muted);margin:8px 0}
 button,select,.credit {cursor:pointer;color:inherit;background:#292a2d;border:0;font:inherit;border-radius:6px;padding:10px 14px;min-height:44px;max-width:100%}
 button:enabled:hover,select:hover,:focus-visible {outline:1px solid var(--gold);outline-offset:-1px}
 button:disabled {opacity:.5;cursor:default}
-button[aria-pressed=true],.credit:hover {background:var(--gold);color:var(--bg);font-weight:700}
-.credit {display:inline-flex;align-items:center;background:transparent;color:var(--gold);border:1px solid #aa8541;text-decoration:none;font-weight:650;font-size:13px}
+button[aria-pressed=true],.credit:hover {background:var(--gold);color:var(--bg);font-weight:650}
+.credit {display:inline-flex;align-items:center;background:transparent;color:var(--gold);padding:0;text-decoration:none;font-weight:650;font-size:13px}
 header button {background:none;color:var(--gold);padding:0;width:min(78%,265px);margin:auto;font-size:12px}
-header img,dialog img {display:block;width:100%}
+header img,dialog img {display:block;width:100%;height:auto;aspect-ratio:420/268}
 dialog {width:min(780px,96%);background:var(--bg);border:none;border-radius:12px}
-dialog button {float:right}
+
 dialog::backdrop {background:#000c}
 nav {margin:18px 0}
 nav div,.switch {gap:4px}
 nav div {width:100%}
-nav button,.switch button {flex:1;padding:8px;white-space:nowrap}
+nav button,.switch button {flex:1;font-weight:650;padding:8px;white-space:nowrap}
 section {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 article,.empty {padding:12px;background:var(--panel);border-radius:10px}
 .empty {grid-column:1/-1}
@@ -65,9 +65,9 @@ th button span {color:#8a8b8d}
 th[aria-sort=ascending] button,th[aria-sort=descending] button,th button:hover {color:var(--gold)}
 td:first-child,th:first-child {text-align:left;position:sticky;left:0;background:var(--bg);z-index:1;font-weight:650}
 #detailTable :nth-child(2):is(td,th) {text-align:left}
-td i {display:inline-block;width:8px;height:8px;background:currentColor;border-radius:2px;margin-right:8px}
+
 .home td {background:#342e20;color:#ffda88}
-.home td:first-child {box-shadow:inset 3px 0 var(--gold)}
+
 .subtotal td {font-weight:650;background:#222d39;border-bottom:1px solid #445970}
 .subtotal.foe td {background:#302e29;border-color:#554e3e}
 .subtotal td:first-child {font-size:13px}
@@ -98,7 +98,7 @@ details {margin:20px 0 40px}
   .lead {font-size:12px}
 }
 [hidden]{display:none!important}
-#overviewNote,#windowNote{font-size:13px;margin:6px 0 16px}
+#windowNote{font-size:13px;margin:6px 0 16px}
 #overview,#explorer h2{font-size:clamp(21px,3vw,28px);letter-spacing:-.03em}
 #explorer{border-top:1px solid #44433f;padding-top:26px;margin:32px 0}
 #explorer h2{margin-top:7px}
@@ -111,13 +111,13 @@ details {margin:20px 0 40px}
 #readout strong{color:#f7efdf;font-size:17px}
 .rank{display:grid;grid-template-columns:42px minmax(0,1fr) 82px;align-items:center;gap:8px;font-size:13px;padding:6px 0}
 .rank b{text-align:right}
-.rank div{background:#393a3b;border-radius:4px;overflow:hidden}
+.rank > span:first-of-type{background:#393a3b;border-radius:4px;overflow:hidden}
 .rank i{display:block;height:16px;background:currentColor;border-radius:4px}
 
 .last-update{display:block;font-size:11px;font-weight:500;line-height:1.4;margin-top:4px;color:#c1c1c1}
-#freshness{color:#d2d2d2;background:#303133;border-left:3px solid #aaa;padding:9px 12px;margin:12px 0}
+#freshness{color:#d2d2d2;background:#303133;padding:9px 12px;margin:12px 0}
 #breakdown tr.stale td,#detailTable tr.stale td{color:#aaa!important;background:#262729}
-tr.stale td i,.rank.stale i{background:#929292}
+.rank.stale i{background:#929292}
 
 .rank.stale{color:#aaa!important}
 .rank .last-update{grid-column:1/-1;margin-top:0}
@@ -131,16 +131,73 @@ tr.stale td i,.rank.stale i{background:#929292}
   #breakdown table.compact td,#breakdown table.compact th button {padding-inline:3px;font-size:12px}
   #breakdown table.compact th button {min-width:60px}
   #breakdown table.compact .change {font-size:11px}
-  #breakdown table.compact td i {width:6px;height:6px;margin-right:4px}
+
   .last-update {white-space:normal;max-width:90px}
 }
 
 #detailTable .home td.ally {color:var(--ally)}
 #detailTable .home td.foe {color:var(--enemy)}
-#breakdown tr.stale .change,#breakdown tr.stale i {color:#aaa}
-header img {aspect-ratio:420/268}
+#breakdown tr.stale .change {color:#aaa}
+
 @media(max-width:580px) {
   header {display:block}
   header button {display:block;margin:10px auto 0}
   .sorting select,#reset {padding:6px 9px}
+}
+
+html {scrollbar-gutter:stable}
+body:has(dialog[open]) {overflow:hidden}
+dialog {padding:clamp(12px,3vw,26px);max-height:90dvh;border:1px solid var(--rule)}
+dialog .line {flex-wrap:nowrap}
+dialog h2 {font-size:20px}
+#numbers table {white-space:normal;table-layout:fixed;font-size:clamp(11px,2.7vw,14px)}
+#numbers td,#numbers th {padding:9px 3px;overflow-wrap:anywhere;font-size:inherit}
+#numbers tbody th {font-weight:500}
+#numbers thead {color:var(--muted)}
+#numbers th:first-child {width:32%}
+.rank,.realm {background:transparent;text-align:left;width:100%;border-radius:0}
+.rank {column-gap:8px;row-gap:2px}
+.rank:hover {background:#ffffff08}
+.realm {width:auto;min-height:0;padding:0;font:inherit;color:inherit}
+tr[data-realm] {cursor:pointer;height:46px}
+tr[data-realm]:is(:hover,:focus-within) td {box-shadow:inset 0 0 0 100vmax #ffffff0a}
+tr[data-realm]:is(:hover,:focus-within) .realm {text-decoration:underline;text-underline-offset:4px}
+#breakdown table {table-layout:fixed;min-width:1020px}
+#breakdown table.compact {min-width:350px}
+#breakdown th:first-child {width:145px}
+#breakdown th button {white-space:normal}
+#breakdown td {font-variant-numeric:tabular-nums}
+#breakdown .compact th:first-child {width:24%}
+#breakdown .compact .realm {white-space:normal}
+#overview {margin-bottom:16px}
+#freshness {background:none;padding:0;font-size:13px}
+#windowNote:empty {display:none}
+summary {padding:12px 0}
+details p {max-width:72ch}
+nav select {width:min(100%,235px)}
+nav select:disabled {appearance:none;opacity:1;color:var(--muted);background:none;cursor:default;text-align:right;outline:none}
+@media(max-width:580px){
+ header {display:grid;grid-template-columns:1fr 30%;gap:6px}
+ header button {width:100%;margin:0}
+ header img {margin-bottom:6px}
+ header small {font-size:10px;letter-spacing:1px}
+ h1 {font-size:clamp(23px,6.8vw,32px);line-height:1.04}
+ #subtitle {font-size:12px}
+ #breakdown table.compact {min-width:0}
+ #breakdown table.compact th button {min-width:0;padding-inline:1px}
+ #breakdown table.compact td {padding-inline:2px}
+ #breakdown table.compact .change {white-space:normal}
+ #breakdown .compact th:first-child {width:23%}
+ #breakdown .compact .last-update {font-size:10px}
+ #sortOptions select {max-width:125px}
+ nav select {width:100%;text-align:left}
+ nav select:disabled {text-align:left;padding-left:0}
+
+ #detailTable td {font-size:12px}
+ .rank {padding:7px 0}
+}
+@media(max-width:365px) {
+ #breakdown table.compact td,#breakdown table.compact th button {font-size:11px}
+ #breakdown table.compact .change {font-size:10px}
+ #breakdown .compact .realm {overflow-wrap:anywhere}
 }
