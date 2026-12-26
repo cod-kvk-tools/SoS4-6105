@@ -201,3 +201,21 @@ nav select:disabled {appearance:none;opacity:1;color:var(--muted);background:non
  #breakdown table.compact .change {font-size:10px}
  #breakdown .compact .realm {overflow-wrap:anywhere}
 }
+
+.realmFilters,.presets,#realmChoices {display:grid;gap:4px}
+.realmFilters {gap:10px;margin-bottom:16px}
+.presets {grid-template-columns:repeat(3,1fr)}
+#realmChoices {grid-template-columns:repeat(4,1fr)}
+.realmFilters button {padding:6px 4px;font-size:13px;font-weight:650}
+#realmChoices button {background:transparent;box-shadow:inset 0 0 0 1px var(--rule)}
+#realmChoices button[aria-pressed=true] {color:var(--bg)}
+#realmChoices .ally[aria-pressed=true] {background:var(--ally)}
+#realmChoices .foe[aria-pressed=true] {background:var(--enemy)}
+@media(min-width:620px){
+ #realmChoices {grid-template-columns:repeat(8,1fr)}
+ .presets {grid-template-columns:repeat(3,auto);justify-content:start}
+ .presets button {padding-inline:16px}
+}
+@media(min-width:880px){
+ .realmFilters {grid-template-columns:auto 1fr;gap:20px}
+}
