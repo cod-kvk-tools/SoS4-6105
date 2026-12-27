@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pn8orJV/U674ChKfb+4cUtUYv1/SijV/JfLxKjXGG+A='; style-src 'self' 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><link rel="icon" href="data:,"><title>674 • Rise of the Dragon</title>
-<link rel="stylesheet" href="dashboard.css?v=d2d61ab45e">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wdws6Tfr0j76kPJ6s7OfVB8PnQwHi+U0ycGO9i1oHqk='; style-src 'self' 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><link rel="icon" href="data:,"><title>674 • Rise of the Dragon</title>
+<link rel="stylesheet" href="dashboard.css?v=23bad8c37c">
 <main>
 <header>
 <div><h1>Rise of the Dragon</h1><p id="subtitle">Realm comparison</p></div>
@@ -16,17 +16,19 @@
 <div class="team" id="Allies"><button class="preset">Allies</button></div>
 <div class="team" id="Enemies"><button class="preset">Enemies</button></div>
 </div>
-<h2 id="overview"></h2><p id="sourceNote" hidden></p><p id="freshness" role="status" hidden></p><p id="waiting" hidden>Zone data pending.</p>
-<section aria-live="polite"><div class="loading" role="status">Loading realm totals…</div></section><div id="breakdown" hidden><div class="line sub"><h2>By realm</h2><span id="period"></span></div><div class="sorting">
+<div id="totals">
+<div class="context"><h2 id="overview"></h2><p id="coverage"></p></div><p id="sourceNote" hidden></p><p id="freshness" role="status" hidden></p><p id="waiting" hidden>Zone data pending.</p>
+<section aria-live="polite"><div class="loading" role="status">Loading realm totals…</div></section></div>
+<div id="breakdown" hidden><div class="context"><h2>By realm</h2><p id="period"></p></div><div class="sorting">
 <div class="switch" role="group" aria-label="Metric columns"><button data-layout="summary" aria-pressed="true">Summary</button><button data-layout="detail" aria-pressed="false">T4–T5 detail</button></div><label id="sortOptions">Sort by <select id="basis"><option value="total">Total</option><option value="change">Daily change</option></select></label><button id="reset" disabled>Group by side</button></div><div class="scroll"><table aria-label="Realm metrics"></table></div></div>
 <div id="explorer" hidden>
-<h2>Change by realm</h2>
+<div class="context"><h2>Change by realm</h2><p id="scanDates"></p></div>
 <div class="filters">
 <select id="metric" aria-label="Metric"></select>
 </div>
 <p id="windowNote" hidden>Merits earned ÷ T4 and T5 troops healed during this period. Realms without positive healing are excluded.</p>
 <div class="compare"><div id="plot"></div><aside id="readout" aria-live="polite"></aside></div>
-<p id="scanDates"></p><div class="scroll"><table id="detailTable" aria-label="Period comparison"><thead><tr><th>Realm</th><th>Side</th><th>Start</th><th>End</th><th>Change</th><th>Share</th></tr></thead><tbody id="detail"></tbody></table></div>
+<div class="scroll"><table id="detailTable" aria-label="Period comparison"><thead><tr><th>Realm</th><th>Side</th><th>Start</th><th>End</th><th>Change</th><th>Share</th></tr></thead><tbody id="detail"></tbody></table></div>
 </div>
 <details><summary>About these numbers</summary>
 <p>Realm 674, Season of Strife. Source: COD-tools exports at 00:00 UTC.</p>
@@ -107,9 +109,34 @@ metric.value='1'
 const allIds=teams.flatMap(t=>Object.keys(data.realms).filter(k=>data.realms[k]===t))
 // Keep keyboard focus and scroll targets below the pinned filters at every width.
 const filters=$('.realmFilters')
-new ResizeObserver(()=>{
- document.documentElement.style.setProperty('--filter-height',filters.offsetHeight+'px')
-}).observe(filters)
+const tables=[...document.querySelectorAll('.scroll table')]
+// Horizontal overflow traps CSS sticky inside the scroller. Move the real
+// header vertically so widths, horizontal scrolling and sorting stay native.
+function pinColumns(){
+ const bottom=filters.getBoundingClientRect().bottom
+ for(const table of tables){
+  const head=table.tHead
+  if(!head||!table.offsetHeight)continue
+  const context=table.parentElement.parentElement.querySelector('.context')
+  const top=bottom+context.getBoundingClientRect().height
+  const box=table.getBoundingClientRect()
+  const limit=box.height-head.getBoundingClientRect().height
+  const shift=Math.max(0,Math.min(limit,top-box.top))
+  head.style.setProperty('--shift',shift+'px')
+ }
+}
+const measure=new ResizeObserver(()=>{
+ document.documentElement.style.setProperty('--filter-height',filters.getBoundingClientRect().height+'px')
+ for(const table of tables){
+  const panel=table.parentElement.parentElement
+  panel.style.setProperty('--context-height',panel.querySelector('.context').offsetHeight+'px')
+  panel.style.setProperty('--columns-height',(table.tHead?.offsetHeight||0)+'px')
+ }
+ pinColumns()
+})
+measure.observe(filters)
+document.querySelectorAll('.context,.scroll table,main').forEach(el=>measure.observe(el))
+window.addEventListener('scroll',pinColumns,{passive:true})
 const presets=[...document.querySelectorAll('.preset')]
 const idsFor=name=>allIds.filter(k=>name==='All realms'||data.realms[k]===name)
 let selectedIds=new Set(allIds)
@@ -247,11 +274,12 @@ function explore(period){
  const range=r=>dateLabel(r.start)+' – '+dateLabel(r.end)
  const spans=items.map(range)
  const common=[...new Set(spans)].sort((a,b)=>spans.filter(x=>x===b).length-spans.filter(x=>x===a).length)[0]
- $('#scanDates').textContent=common?common+' UTC':''
+ $('#scanDates').textContent=[perHeal?'':fields[i],common?common+' UTC':''].filter(Boolean).join(' · ')
  const exception=r=>range(r)===common?'':'<span class="exception">'+range(r)+'</span>'
  $('#detail').innerHTML=items.map(r=>'<tr data-realm="'+r.realm+'" class="'+(r.realm===674?'home ':'')+(stale(r.realm,period)?'stale':'')+'"><td><button class="realm">#'+r.realm+' – '+data.tags[r.realm]+'</button>'+exception(r)+'</td><td class="'+(r.team==='Allies'?'ally':'foe')+'">'+r.team+'</td><td>'+exact(r.first)+'</td><td>'+exact(r.last)+'</td><td><strong>'+ (perHeal?decimal(r.change):(r.change>0?'+':'')+exact(r.change))+'</strong></td>'+(perHeal?'':'<td>'+share(r)+'</td>')+'</tr>').join('')
  $('#detailTable').hidden=!items.length
  bindRealms($('#explorer'),items,period,'period')
+ requestAnimationFrame(pinColumns)
 }
 function render(period){
 active=period
@@ -266,6 +294,7 @@ const changeLabel=scope[0].toUpperCase()+scope.slice(1)+' change'
 $('#subtitle').textContent=selectedIds.size+(selectedIds.size===1?' realm':' realms')+ ' · 00:00 UTC exports'
 $('#explorer').hidden=!overview
 $('#overview').textContent=!end?label:overview?'Totals & '+scope+' change':'Snapshot totals'
+$('#coverage').textContent=end?selectedIds.size+' of '+allIds.length+' realms':''
 sortBasis.options[1].textContent=changeLabel
 const notes=[]
 if(kind==='Daily'&&!overview)notes.push('Daily change needs an export for '+dateLabel(new Date(Date.parse(end)-86400000).toISOString())+'.')
@@ -304,7 +333,7 @@ if(kind==='Zone'){
 }
 if(!rows.length&&period.rows.length)$('#waiting').textContent='No scans for this selection. Choose another realm or period.'
 if(!period.rows.length){$('table[aria-label="Realm metrics"]').replaceChildren();return}
-$('#period').textContent=period.inProgress?label+' in progress':''
+$('#period').textContent=[layout==='summary'?'Summary':'T4–T5 detail',overview?changeLabel:'Totals',period.inProgress?label+' in progress':''].filter(Boolean).join(' · ')
 function aggregate(team){
  const selected=rows.filter(r=>r.team===team)
  const complete=selected.length===idsFor(team).filter(k=>selectedIds.has(k)).length
@@ -376,6 +405,7 @@ const head=headers.map((h,i)=>{
 }).join('')
 $('table').innerHTML='<thead><tr>'+head+'</tr></thead><tbody>'+body+'</tbody>'
 bindRealms($('#breakdown'),rows,period,overview?'period':'snapshot')
+ pinColumns()
 $('table').onclick=event=>{
  const button=event.target.closest('button[data-sort]')
  if(!button)return

@@ -46,7 +46,7 @@ header button:hover:enabled {background:#353533}
 .realmFilters {
   position:sticky;
   top:0;
-  z-index:2;
+  z-index:4;
   background:var(--paper);
   border-bottom:1px solid var(--rule);
   grid-template-columns:minmax(0,1fr) 112px;
@@ -105,8 +105,30 @@ th[aria-sort]:not([aria-sort=none]),.subtotal td {color:var(--ink);font-weight:6
 [data-realm] {cursor:pointer}
 tr[data-realm]:is(:hover,:focus-within) td,.rank:is(:hover,:focus-visible) {background:var(--soft)}
 .last-update {white-space:normal;padding-bottom:5px}
-#explorer {display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px}
-#explorer>:not(h2,.filters) {grid-column:1/-1}
+#explorer {display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.context {
+  position:sticky;
+  top:var(--filter-height,0px);
+  z-index:3;
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:2px 12px;
+  background:var(--paper);
+  padding:8px 0;
+}
+.context p {margin:0}
+.scroll thead th {position:relative;z-index:1;background:var(--paper);transform:translateY(var(--shift,0px))}
+@media(max-width:659px),(max-height:500px){
+  .context h2 {font-size:17px}
+  .context p {font-size:13px}
+  .context {padding:5px 0}
+}
+@media(max-height:500px){
+  .realmFilters {padding:3px 0;row-gap:2px}
+  .team:first-of-type {margin-top:0}
+}
 .compare {display:grid;gap:20px;align-items:center}
 .rank {width:100%;display:grid;grid-template-columns:54px 1fr 90px;align-items:center;gap:8px;background:transparent;text-align:left;padding:6px 4px}
 .rank b {text-align:right}
@@ -129,11 +151,11 @@ dialog img {width:100%;height:auto;margin-top:12px}
   section {gap:32px}
 }
 @media(max-width:850px) {
-  .realmFilters {grid-template-columns:minmax(0,1fr) 104px;margin-top:6px}
-  nav {display:grid;grid-column:1/-1;grid-row:1/3;grid-template-columns:subgrid;gap:8px}
+  .realmFilters {grid-template-columns:minmax(0,1fr) 104px;grid-template-rows:44px 44px;margin-top:6px}
+  nav {display:grid;grid-column:1/-1;grid-row:1/3;grid-template-rows:44px 44px;grid-template-columns:subgrid;gap:inherit}
   nav div {grid-column:1/-1}
   nav button {flex:auto;padding-inline:4px}
-  nav select,#fixedPeriod {width:100%;font-size:14px;padding-inline:6px}
+  nav select,#fixedPeriod {min-height:44px;width:100%;font-size:14px;padding-inline:6px}
   .realmFilters>.preset {grid-column:2;grid-row:2;z-index:1}
   .team {grid-template-columns:1.2fr repeat(4,minmax(0,1fr))}
   .team .preset {padding-left:0;text-align:center}
@@ -156,7 +178,6 @@ dialog img {width:100%;height:auto;margin-top:12px}
   article .line {gap:2px}
   article .line>span:last-child {font-size:15px}
   .lead,.change {font-size:13px}
-  #explorer {grid-template-columns:1fr}
   #sortOptions {margin-right:auto}
   #reset {padding-inline:6px;font-size:14px}
   #numbers td,#numbers th {font-size:13px;padding:8px 3px}
@@ -168,4 +189,7 @@ dialog img {width:100%;height:auto;margin-top:12px}
   section {column-gap:9px}
   #sortOptions select {width:116px;padding-inline:4px}
 }
-#breakdown :is(button,select),#explorer :is(button,select),summary {scroll-margin-top:calc(var(--filter-height,0px) + 8px)}
+#breakdown :is(button,select),#explorer :is(button,select),summary {scroll-margin-top:calc(var(--filter-height,0px) + var(--context-height,0px) + 8px)}
+#breakdown tbody button,#explorer tbody button {scroll-margin-top:calc(var(--filter-height,0px) + var(--context-height,0px) + var(--columns-height,0px) + 8px)}
+.scroll thead th:first-child {position:sticky;z-index:2}
+#breakdown thead button {scroll-margin-top:0}
