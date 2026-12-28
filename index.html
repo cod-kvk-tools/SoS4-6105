@@ -1,9 +1,9 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-er7WmphhjcdTWc0lYzptRJC/btHZMQc60VjXrEpNbqY='; style-src 'self' 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><link rel="icon" href="data:,"><title>674 • Rise of the Dragon</title>
-<link rel="stylesheet" href="dashboard.css?v=23bad8c37c">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Akw6Kru6dsvquTvqBNKGCA2R+AHOgZ3Meuxcbxh6S54='; style-src 'self' 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><link rel="icon" href="data:,"><title>Realm Stats</title>
+<link rel="stylesheet" href="dashboard.css?v=8211cf925a">
 <main>
 <header>
-<div><h1>Rise of the Dragon</h1><p id="subtitle">Realm comparison</p></div>
+<div><h1>Realm Stats</h1><p id="subtitle">SoS4-6105 · <time datetime="2026-12-28">28.12.2026</time></p></div>
 <button aria-label="View season map"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17"/></svg>View map</button>
 </header>
 <div class="realmFilters" aria-label="Comparison filters" role="group">
@@ -12,33 +12,32 @@
 <select aria-label="Comparison period"></select>
 <output id="fixedPeriod" hidden></output>
 </nav>
-<button class="preset">All realms</button>
 <div class="team" id="Allies"><button class="preset">Allies</button></div>
 <div class="team" id="Enemies"><button class="preset">Enemies</button></div>
 </div>
+<div id="breakdown" hidden><div class="context"><h2>By realm</h2>
+<div class="switch" role="group" aria-label="Metric columns"><button data-layout="summary" aria-pressed="true">Summary</button><button data-layout="detail" aria-pressed="false">T4–T5 detail</button></div></div><div class="scroll"><table aria-label="Realm metrics"></table></div></div>
 <div id="totals">
-<div class="context"><h2 id="overview"></h2><p id="coverage"></p></div><p id="sourceNote" hidden></p><p id="freshness" role="status" hidden></p><p id="waiting" hidden>Zone data pending.</p>
-<section aria-live="polite"><div class="loading" role="status">Loading realm totals…</div></section></div>
-<div id="breakdown" hidden><div class="context"><h2>By realm</h2><p id="period"></p></div><div class="sorting">
-<div class="switch" role="group" aria-label="Metric columns"><button data-layout="summary" aria-pressed="true">Summary</button><button data-layout="detail" aria-pressed="false">T4–T5 detail</button></div><label id="sortOptions">Sort by <select id="basis"><option value="total">Total</option><option value="change">Daily change</option></select></label><button id="reset" disabled>Group by side</button></div><div class="scroll"><table aria-label="Realm metrics"></table></div></div>
+<div class="context"><h2>Totals</h2></div><p id="sourceNote" hidden></p><p id="freshness" role="status" hidden></p><p id="waiting" hidden>Zone data pending.</p>
+<section aria-live="polite"><div class="loading" role="status" aria-label="Loading realm stats"><span></span><span></span><span></span><span></span><span></span><span></span></div></section></div>
 <div id="explorer" hidden>
 <div class="context"><h2>Change by realm</h2><p id="scanDates"></p></div>
 <div class="filters">
 <select id="metric" aria-label="Metric"></select>
 </div>
-<p id="windowNote" hidden>Merits earned ÷ T4 and T5 troops healed during this period. Realms without positive healing are excluded.</p>
+<p id="windowNote" hidden>Enemy merits earned ÷ T4 and T5 troops healed during this period. Realms without positive healing are excluded.</p>
 <div class="compare"><div id="plot"></div><aside id="readout" aria-live="polite"></aside></div>
 <div class="scroll"><table id="detailTable" aria-label="Period comparison"><thead><tr><th>Realm</th><th>Side</th><th>Start</th><th>End</th><th>Change</th><th>Share</th></tr></thead><tbody id="detail"></tbody></table></div>
 </div>
 <details><summary>About these numbers</summary>
-<p>Realm 674, Season of Strife. Source: COD-tools. Dec 26 and 27 use Top 200. Earlier exports may use a different cutoff.</p>
-<p>Merits per heal divides total merits by T4 and T5 troops healed combined. The change shows how much that ratio moved. Side totals use combined counts.</p>
-<p>Daily changes compare consecutive UTC dates. Where stage totals are unavailable, zone boundaries use the export dated on the opening day, so activity before the pass opens can be included. A dash means the comparison is unavailable. Older scans show their last update.</p>
+<p>Opening power is estimated from the 200 strongest accounts in each Dec 18 Dragonstats scan. Realm 462 had 193 accounts and realm 541 had 91. All other figures come from COD-tools.</p>
+<p>Merits per heals divides enemy merits by T4 and T5 troops healed combined. The change shows how much that ratio moved. Side totals use combined counts.</p>
+<p>Daily change groups Dec 18–25 into one interval, then compares consecutive UTC dates. Where stage totals are unavailable, zone boundaries use the export dated on the opening day, so activity before the pass opens can be included. A dash means the comparison is unavailable. Older scans show their last update.</p>
 <p>Period changes include roster changes and counter resets. Shares appear only when all changes are nonnegative and the total is positive.</p>
-<p>Total merits and enemy merits are separate. Deaths and healing use the totals in the official export. Fewer deaths and severe wounds are better. The map is provisional.</p></details>
+<p>Deaths and healing use the totals in the official export. Fewer deaths and severe wounds are better. The map is provisional.</p></details>
 <dialog aria-labelledby="dialogTitle"><div class="line"><h2 id="dialogTitle">Season map</h2><button aria-label="Close">Close</button></div><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MjAgMjY4IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IjE5NCBub3J0aHdlc3QsIDM0OSBub3J0aGVhc3QsIDY3NCBlYXN0LCA2ODcgc291dGhlYXN0LCAzMDAgYW5kIDU0MSBzb3V0aHdlc3QsIDUzIGFuZCA0NjIgd2VzdCI+CjxnIHN0cm9rZT0iIzE5MTYxMyIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgo8cGF0aCBmaWxsPSIjNDI2ZTlmIiBkPSJNMTA0IDYwTDExMyAzNSAxMzIgMzAgMTQyIDE2IDE2OCAyMCAxNzcgMTIgMjAzIDE4IDIxNSAxMiAyMjUgMjAgMjE3IDUwIDE3NyA2NyAxNTEgNTcgMTI4IDgxWiIvPgo8cGF0aCBmaWxsPSIjODU3ZDZjIiBkPSJNMjI1IDIwTDI0MSAyMyAyNTQgMTggMjgxIDI0IDI5NSA0MCAzMTUgMzMgMzMyIDQwIDMzOSA1NCAzNjMgNjkgMzMyIDgzIDI5MyA2NiAyNjcgNzQgMjE3IDUwWiIvPgo8cGF0aCBmaWxsPSIjNDI2ZTlmIiBkPSJNMzYzIDY5TDM3MyA4MiAzNjkgOTYgMzgzIDExMyAzNzUgMTQwIDM2OSAxNDggMzU5IDE3MSAzNzYgMjA4IDM1NiAyMjAgMzM1IDIwNSAzMTAgMTk4IDMxNyAxNzUgMzAzIDE1MSAzMjMgMTIxIDMxMSAxMDEgMzMyIDgzWiIvPgo8cGF0aCBmaWxsPSIjODU3ZDZjIiBkPSJNMzEwIDE5OEwzMzUgMjA1IDMzOSAyMTUgMzE0IDIyMCAyOTkgMjE3IDI4OCAyNDIgMjY3IDIzNiAyNDkgMjQ0IDIzMCAyMzggMjA2IDI1NiAxNzkgMjQ3IDE2NCAyMjkgMTczIDIwNCAyMTUgMjExIDI1MyAxODcgMjc2IDE4MloiLz4KPHBhdGggZmlsbD0iIzQyNmU5ZiIgZD0iTTE2NCAyMjlMMTQ0IDI0NiAxMjMgMjMyIDEwNiAyMzMgOTQgMjE4IDc1IDIyNSA1NiAyMTIgNTQgMTk1IDM2IDE4MyAzMiAxNTYgNzggMTQ5IDEwOCAxNjMgMTQ1IDE3MiAxNzMgMjA0WiIvPgo8cGF0aCBmaWxsPSIjODU3ZDZjIiBkPSJNMzIgMTU2TDI0IDE0MCAzOCAxMTYgMzEgOTggNTcgODQgNjAgNjggODQgNjQgMTA0IDYwIDEyOCA4MSAxMTAgMTEwIDEwOCAxMzMgNzggMTQ5WiIvPgo8cGF0aCBmaWxsPSIjM2MzNDI3IiBkPSJNMTI4IDgxTDE1MSA1NyAxNzcgNjcgMjE3IDUwIDI2NyA3NCAyOTMgNjYgMzMyIDgzIDMxMSAxMDEgMzIzIDEyMSAzMDMgMTUxIDMxNyAxNzUgMzEwIDE5OCAyNzYgMTgyIDI1MyAxODcgMjE1IDIxMSAxNzMgMjA0IDE0NSAxNzIgMTA4IDE2MyA3OCAxNDkgMTA4IDEzMyAxMTAgMTEwWiIvPgo8cGF0aCBmaWxsPSIjMjQyMzFkIiBzdHJva2U9IiM4NDcyNTAiIGQ9Ik0xMjggMTEzTDE2MiA4NiAxOTcgODAgMjE4IDcyIDI1MSA5MSAyODQgOTYgMjk2IDEzMyAyNzAgMTY3IDIzNyAxNzYgMjE1IDE5MSAxNzkgMTgxIDE0MyAxNjNaIi8+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzc2Njc0ZSIgc3Ryb2tlLXdpZHRoPSIxLjYiIGQ9Ik0xMjggODFMMTYyIDg2IDE4NSAxMTZNMjE3IDUwTDIxOCA3MiAyMDYgMTA0TTMxMSAxMDFMMjg0IDk2IDI0MCAxMjRNMzAzIDE1MUwyNzAgMTY3IDIzOCAxNDFNMjE1IDIxMUwyMTUgMTkxIDIxMSAxNTJNMTA4IDEzM0wxMjggMTEzIDE4MSAxMzFNMTQ1IDE3MkwxNjUgMTU1IDE4OCAxNDYiLz4KPHBhdGggZmlsbD0iIzE1MTMxMiIgc3Ryb2tlPSIjYzg5ZDUwIiBkPSJNMjEwIDk2bDI4IDE2djMybC0yOCAxNi0yOC0xNnYtMzJaIi8+CjxwYXRoIGZpbGw9IiNlY2IxNDIiIGQ9Ik0xOTAgMTE3bDE0IDcgNiAxMiA2LTEyIDE0LTctOCAxNS02IDItNiAxNS02LTE1LTYtMnpNMjEwIDEwNmw1IDEwLTUgMTAtNS0xMHoiLz4KPC9nPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNDMgMzYpIj48cmVjdCB4PSItMzIiIHk9Ii0xOCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjM2IiByeD0iNiIgZmlsbD0iIzg3YjdmZiIgc3Ryb2tlPSIjMTUxMzEyIiBzdHJva2Utd2lkdGg9IjMiLz48dGV4dCBmaWxsPSIjMTUxMzEyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiB5PSI3IiBmb250LXNpemU9IjIwIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI4MDAiPjE5NDwvdGV4dD48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjgyIDUwKSI+PHJlY3QgeD0iLTMyIiB5PSItMTgiIHdpZHRoPSI2NCIgaGVpZ2h0PSIzNiIgcng9IjYiIGZpbGw9IiNmNmVhY2IiIHN0cm9rZT0iIzE1MTMxMiIgc3Ryb2tlLXdpZHRoPSIzIi8+PHRleHQgZmlsbD0iIzE1MTMxMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgeT0iNyIgZm9udC1zaXplPSIyMCIgZm9udC1mYW1pbHk9InN5c3RlbS11aSxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iODAwIj4zNDk8L3RleHQ+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM3MCAxNDIpIj48Y2lyY2xlIHI9IjM5IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmNhNTQiIHN0cm9rZS13aWR0aD0iMyIvPjxyZWN0IHg9Ii0zMiIgeT0iLTE4IiB3aWR0aD0iNjQiIGhlaWdodD0iMzYiIHJ4PSI2IiBmaWxsPSIjODdiN2ZmIiBzdHJva2U9IiMxNTEzMTIiIHN0cm9rZS13aWR0aD0iMyIvPjx0ZXh0IGZpbGw9IiMxNTEzMTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHk9IjciIGZvbnQtc2l6ZT0iMjAiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWksc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjgwMCI+Njc0PC90ZXh0PjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNzcgMjI1KSI+PHJlY3QgeD0iLTMyIiB5PSItMTgiIHdpZHRoPSI2NCIgaGVpZ2h0PSIzNiIgcng9IjYiIGZpbGw9IiNmNmVhY2IiIHN0cm9rZT0iIzE1MTMxMiIgc3Ryb2tlLXdpZHRoPSIzIi8+PHRleHQgZmlsbD0iIzE1MTMxMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgeT0iNyIgZm9udC1zaXplPSIyMCIgZm9udC1mYW1pbHk9InN5c3RlbS11aSxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iODAwIj42ODc8L3RleHQ+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDExMSAyMDcpIj48cmVjdCB4PSItNTIiIHk9Ii0xOCIgd2lkdGg9IjEwNCIgaGVpZ2h0PSIzNiIgcng9IjYiIGZpbGw9IiM4N2I3ZmYiIHN0cm9rZT0iIzE1MTMxMiIgc3Ryb2tlLXdpZHRoPSIzIi8+PHRleHQgZmlsbD0iIzE1MTMxMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgeT0iNyIgZm9udC1zaXplPSIyMCIgZm9udC1mYW1pbHk9InN5c3RlbS11aSxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iODAwIj4zMDDCtzU0MTwvdGV4dD48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjIgMTExKSI+PHJlY3QgeD0iLTUyIiB5PSItMTgiIHdpZHRoPSIxMDQiIGhlaWdodD0iMzYiIHJ4PSI2IiBmaWxsPSIjZjZlYWNiIiBzdHJva2U9IiMxNTEzMTIiIHN0cm9rZS13aWR0aD0iMyIvPjx0ZXh0IGZpbGw9IiMxNTEzMTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHk9IjciIGZvbnQtc2l6ZT0iMjAiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWksc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjgwMCI+NTPCtzQ2MjwvdGV4dD48L2c+PC9zdmc+Cg==" alt="Provisional season map" width="420" height="268"><div id="numbers" hidden></div></dialog></main>
 <script>const $=s=>document.querySelector(s), buttons=[...document.querySelectorAll('nav button')], select=$('nav select')
-const names=['Power','Total merits','Deaths','Healing'],teams=['Allies','Enemies']
+const names=['Power','Enemy merits','Deaths','Healing'],teams=['Allies','Enemies']
 function fmt(v,delta=false){
   if(v==null) return '—'
   const magnitude=Math.abs(v)
@@ -50,11 +49,11 @@ function fmt(v,delta=false){
 const sum=vs=>vs.some(v=>v!=null)?vs.reduce((a,b)=>a+(b??0),0):null
 const stamp=s=>s.slice(0,10)
 const dateLabel=s=>new Date(stamp(s)+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})
-Promise.resolve({"realms": {"194": "Allies", "300": "Allies", "541": "Allies", "674": "Allies", "53": "Enemies", "349": "Enemies", "462": "Enemies", "687": "Enemies"}, "tags": {"194": "T-DC", "300": "ASI", "541": "FC", "674": "BzzZ", "53": "M/A", "349": "XRAY", "462": "DAD", "687": "WRT"}, "periods": [{"kind": "Snapshot", "label": "Latest", "rows": [{"realm": 53, "team": "Enemies", "end": "2026-12-27T00:00:00+00:00", "metrics": [14790927566, 109728918, 6809948, 127370229, 104297994, 5137774, 1672174, 93507569, 33862660, 276675743, 213916352], "stage2": [14790927566, 99882038, 6809948, 117962069, 98920040, 5137774, 1672174, 85824219, 32137850, 232026015, 186117379]}, {"realm": 300, "team": "Allies", "end": "2026-12-27T00:00:00+00:00", "metrics": [14214463633, 273438708, 10046576, 119240236, 272015628, 1449628, 8596948, 26355390, 92884846, 95670550, 809425186], "stage2": [14214463633, 241755125, 10000287, 113167757, 241561473, 1446377, 8553910, 24296494, 88871263, 81009824, 606838333]}, {"realm": 349, "team": "Enemies", "end": "2026-12-27T00:00:00+00:00", "metrics": [12862951770, 423557989, 28622757, 199401134, 412736133, 2418691, 26204066, 23959014, 175442120, 94235213, 969911448], "stage2": [12862951770, 370152906, 28019886, 190698248, 366027751, 1955305, 26064581, 19111503, 171586745, 67979417, 756159808]}, {"realm": 194, "team": "Allies", "end": "2026-12-27T00:00:00+00:00", "metrics": [11930598274, 432276722, 36963676, 177758090, 428835586, 132678, 36830998, 2366406, 175391684, 11478726, 959255089], "stage2": [11930598274, 382035247, 36882749, 172495243, 382030841, 132678, 36750071, 2251036, 170244207, 7642054, 717532057]}, {"realm": 462, "team": "Enemies", "end": "2026-12-27T00:00:00+00:00", "metrics": [10956868865, 331192634, 3541204, 61275898, 313491276, 888874, 2652330, 17520641, 43755257, 39513746, 571999802], "stage2": [10956868865, 284840304, 2595606, 51070795, 283211545, 60096, 2535510, 7899868, 43170927, 23062172, 424875691]}, {"realm": 674, "team": "Allies", "end": "2026-12-27T00:00:00+00:00", "metrics": [9314218267, 348689351, 5048790, 356586919, 338710893, 1904297, 3144493, 154755231, 201831688, 280027014, 733027232], "stage2": [9314218267, 298793888, 4444059, 337229373, 298070311, 1373316, 3070743, 137446174, 199783199, 210600208, 571089296]}, {"realm": 687, "team": "Enemies", "end": "2026-12-27T00:00:00+00:00", "metrics": [8978603535, 367439248, 3932943, 240044914, 352203568, 1087159, 2845784, 101274592, 138770322, 228491545, 745464354], "stage2": [8978603535, 311902742, 3852830, 224796990, 309404486, 1075829, 2777001, 89426604, 135370386, 166534932, 568407663]}, {"realm": 541, "team": "Allies", "end": "2026-12-27T00:00:00+00:00", "metrics": [7290200731, 126003144, 4277078, 33620930, 124997428, 464175, 3812903, 4706383, 28914547, 15279558, 233672970], "stage2": [7290200731, 120317142, 4193574, 33487110, 120288855, 385727, 3807847, 4604563, 28882547, 13361121, 201743637]}]}, {"kind": "Snapshot", "label": "20261226", "rows": [{"realm": 53, "team": "Enemies", "end": "2026-12-26T00:00:00+00:00", "metrics": [14887008101, 81452998, 6656246, 78609590, 76323001, 5032068, 1624178, 55457284, 23152306, 203625271, 156744842], "stage2": [14887008101, 71606118, 6656246, 69201430, 70945047, 5032068, 1624178, 47773934, 21427496, 158975543, 128945869]}, {"realm": 300, "team": "Allies", "end": "2026-12-26T00:00:00+00:00", "metrics": [14071913167, 225750584, 7565676, 96789863, 224327504, 1195004, 6370672, 19776477, 77013386, 74697685, 692429174], "stage2": [14071913167, 194067001, 7519387, 90717384, 193873349, 1191753, 6327634, 17717581, 72999803, 60036959, 489842321]}, {"realm": 349, "team": "Enemies", "end": "2026-12-26T00:00:00+00:00", "metrics": [12651053908, 356902957, 24778093, 152263109, 348666737, 2037352, 22740741, 18847281, 133415828, 76570489, 821609890], "stage2": [12651053908, 303497874, 24175222, 143560223, 301958355, 1573966, 22601256, 13999770, 129560453, 50314693, 607858250]}, {"realm": 194, "team": "Allies", "end": "2026-12-26T00:00:00+00:00", "metrics": [12033568757, 360279979, 31951862, 147664058, 356839719, 120803, 31831059, 1235770, 146428288, 8141153, 833936465], "stage2": [12033568757, 310038504, 31870935, 142401211, 310034974, 120803, 31750132, 1120400, 141280811, 4304481, 592213433]}, {"realm": 462, "team": "Enemies", "end": "2026-12-26T00:00:00+00:00", "metrics": [10858247929, 268652447, 2861412, 42380171, 252507262, 884037, 1977375, 13185687, 29194484, 31898440, 485007893], "stage2": [10858247929, 222300117, 1915814, 32175068, 222227531, 55259, 1860555, 3564914, 28610154, 15446866, 337883782]}, {"realm": 674, "team": "Allies", "end": "2026-12-26T00:00:00+00:00", "metrics": [9274672649, 249487971, 1595412, 194328244, 239759462, 625162, 970250, 94601441, 99726803, 201200119, 530111182], "stage2": [9274672649, 199592508, 990681, 174970698, 199118880, 94181, 896500, 77292384, 97678314, 131773313, 368173246]}, {"realm": 687, "team": "Enemies", "end": "2026-12-26T00:00:00+00:00", "metrics": [9183140681, 254168355, 1317911, 151539751, 240295012, 426886, 891025, 66058455, 85481296, 164649224, 568877733], "stage2": [9183140681, 198631849, 1237798, 136291827, 197495930, 415556, 822242, 54210467, 82081360, 102692611, 391821042]}, {"realm": 541, "team": "Allies", "end": "2026-12-26T00:00:00+00:00", "metrics": [7547921532, 88740640, 4189713, 25172201, 87734924, 435522, 3754191, 2457432, 22714769, 10878031, 165109004], "stage2": [7547921532, 83054638, 4106209, 25038381, 83026351, 357074, 3749135, 2355612, 22682769, 8959594, 133179671]}]}, {"kind": "Snapshot", "label": "20261225", "rows": [{"realm": 300, "team": "Allies", "end": "2026-12-25T00:00:00+00:00", "metrics": [15918066330, 31547105, 46289, 4296147, 30454155, 3251, 43038, 787301, 3508846, 11824713, 152853597]}, {"realm": 53, "team": "Enemies", "end": "2026-12-25T00:00:00+00:00", "metrics": [15665573917, 9304651, 0, 8821772, 5377954, 0, 0, 7096962, 1724810, 38118258, 25680404]}, {"realm": 349, "team": "Enemies", "end": "2026-12-25T00:00:00+00:00", "metrics": [15189047492, 53233723, 602871, 6848365, 46708382, 463386, 139485, 3241659, 3606706, 22981267, 167707744]}, {"realm": 194, "team": "Allies", "end": "2026-12-25T00:00:00+00:00", "metrics": [14637011774, 50241301, 80927, 4113352, 46804745, 0, 80927, 115366, 3997986, 3004189, 190464844]}, {"realm": 462, "team": "Enemies", "end": "2026-12-25T00:00:00+00:00", "metrics": [12562928952, 46352330, 945598, 10105482, 30279731, 828778, 116820, 9523121, 582361, 15810104, 121807636]}, {"realm": 687, "team": "Enemies", "end": "2026-12-25T00:00:00+00:00", "metrics": [10435484909, 55536506, 80113, 15021778, 42799082, 11330, 68783, 11621842, 3399936, 59689951, 144528695]}, {"realm": 674, "team": "Allies", "end": "2026-12-25T00:00:00+00:00", "metrics": [10224213035, 49895463, 604731, 17979755, 40640582, 530981, 73750, 15931266, 2048489, 60613789, 133671671]}, {"realm": 541, "team": "Allies", "end": "2026-12-25T00:00:00+00:00", "metrics": [8150912934, 5256158, 5056, 84413, 4708573, 0, 5056, 84413, 0, 909637, 27798825]}]}, {"kind": "Snapshot", "label": "20261222", "rows": [{"realm": 53, "team": "Enemies", "end": "2026-12-22T00:00:00+00:00", "metrics": [15572684979, 4838582, 0, 5043742, 3879130, 0, 0, 3750377, 1293365, 25685041, 17630570]}, {"realm": 300, "team": "Allies", "end": "2026-12-22T00:00:00+00:00", "metrics": [15503210884, 17996702, 4717, 3881842, 17553321, 0, 4717, 1517071, 2364771, 9316706, 135513176]}, {"realm": 349, "team": "Enemies", "end": "2026-12-22T00:00:00+00:00", "metrics": [14505026076, 39400500, 572048, 7742184, 34991890, 459319, 112729, 4157483, 3584701, 20954963, 164730699]}, {"realm": 194, "team": "Allies", "end": "2026-12-22T00:00:00+00:00", "metrics": [13884388539, 38182919, 44159, 3862242, 34962201, 0, 44159, 15426, 3846816, 2667508, 190983845]}, {"realm": 462, "team": "Enemies", "end": "2026-12-22T00:00:00+00:00", "metrics": [12350469499, 27172158, 921947, 7020388, 16221574, 828778, 93169, 6756845, 263543, 11860541, 91264506]}, {"realm": 687, "team": "Enemies", "end": "2026-12-22T00:00:00+00:00", "metrics": [9823111461, 38623059, 78221, 8673474, 31754333, 11330, 66891, 5943694, 2729780, 32771019, 142091862]}, {"realm": 674, "team": "Allies", "end": "2026-12-22T00:00:00+00:00", "metrics": [9738869995, 38422675, 526792, 15793277, 31117137, 458201, 68591, 14011362, 1781915, 55528691, 124199751]}, {"realm": 541, "team": "Allies", "end": "2026-12-22T00:00:00+00:00", "metrics": [8114738290, 3939722, 81293, 133820, 2969848, 78448, 2845, 101820, 32000, 1205359, 16877289]}]}]}).then(data=>{
-const ratioIndex=11
+Promise.resolve({"realms": {"194": "Allies", "300": "Allies", "541": "Allies", "674": "Allies", "53": "Enemies", "349": "Enemies", "462": "Enemies", "687": "Enemies"}, "tags": {"194": "T-DC", "300": "ASI", "541": "FC", "674": "BzzZ", "53": "M/A", "349": "XRAY", "462": "DAD", "687": "WRT"}, "periods": [{"kind": "Snapshot", "label": "Latest", "rows": [{"realm": 53, "team": "Enemies", "end": "2026-12-27T00:00:00+00:00", "metrics": [14790927566, 104297994, 6809948, 127370229, 5137774, 1672174, 93507569, 33862660, 276675743, 213916352], "stage2": [14790927566, 98920040, 6809948, 117962069, 5137774, 1672174, 85824219, 32137850, 232026015, 186117379]}, {"realm": 300, "team": "Allies", "end": "2026-12-27T00:00:00+00:00", "metrics": [14214463633, 272015628, 10046576, 119240236, 1449628, 8596948, 26355390, 92884846, 95670550, 809425186], "stage2": [14214463633, 241561473, 10000287, 113167757, 1446377, 8553910, 24296494, 88871263, 81009824, 606838333]}, {"realm": 349, "team": "Enemies", "end": "2026-12-27T00:00:00+00:00", "metrics": [12862951770, 412736133, 28622757, 199401134, 2418691, 26204066, 23959014, 175442120, 94235213, 969911448], "stage2": [12862951770, 366027751, 28019886, 190698248, 1955305, 26064581, 19111503, 171586745, 67979417, 756159808]}, {"realm": 194, "team": "Allies", "end": "2026-12-27T00:00:00+00:00", "metrics": [11930598274, 428835586, 36963676, 177758090, 132678, 36830998, 2366406, 175391684, 11478726, 959255089], "stage2": [11930598274, 382030841, 36882749, 172495243, 132678, 36750071, 2251036, 170244207, 7642054, 717532057]}, {"realm": 462, "team": "Enemies", "end": "2026-12-27T00:00:00+00:00", "metrics": [10956868865, 313491276, 3541204, 61275898, 888874, 2652330, 17520641, 43755257, 39513746, 571999802], "stage2": [10956868865, 283211545, 2595606, 51070795, 60096, 2535510, 7899868, 43170927, 23062172, 424875691]}, {"realm": 674, "team": "Allies", "end": "2026-12-27T00:00:00+00:00", "metrics": [9314218267, 338710893, 5048790, 356586919, 1904297, 3144493, 154755231, 201831688, 280027014, 733027232], "stage2": [9314218267, 298070311, 4444059, 337229373, 1373316, 3070743, 137446174, 199783199, 210600208, 571089296]}, {"realm": 687, "team": "Enemies", "end": "2026-12-27T00:00:00+00:00", "metrics": [8978603535, 352203568, 3932943, 240044914, 1087159, 2845784, 101274592, 138770322, 228491545, 745464354], "stage2": [8978603535, 309404486, 3852830, 224796990, 1075829, 2777001, 89426604, 135370386, 166534932, 568407663]}, {"realm": 541, "team": "Allies", "end": "2026-12-27T00:00:00+00:00", "metrics": [7290200731, 124997428, 4277078, 33620930, 464175, 3812903, 4706383, 28914547, 15279558, 233672970], "stage2": [7290200731, 120288855, 4193574, 33487110, 385727, 3807847, 4604563, 28882547, 13361121, 201743637]}]}, {"kind": "Snapshot", "label": "20261226", "rows": [{"realm": 53, "team": "Enemies", "end": "2026-12-26T00:00:00+00:00", "metrics": [14887008101, 76323001, 6656246, 78609590, 5032068, 1624178, 55457284, 23152306, 203625271, 156744842], "stage2": [14887008101, 70945047, 6656246, 69201430, 5032068, 1624178, 47773934, 21427496, 158975543, 128945869]}, {"realm": 300, "team": "Allies", "end": "2026-12-26T00:00:00+00:00", "metrics": [14071913167, 224327504, 7565676, 96789863, 1195004, 6370672, 19776477, 77013386, 74697685, 692429174], "stage2": [14071913167, 193873349, 7519387, 90717384, 1191753, 6327634, 17717581, 72999803, 60036959, 489842321]}, {"realm": 349, "team": "Enemies", "end": "2026-12-26T00:00:00+00:00", "metrics": [12651053908, 348666737, 24778093, 152263109, 2037352, 22740741, 18847281, 133415828, 76570489, 821609890], "stage2": [12651053908, 301958355, 24175222, 143560223, 1573966, 22601256, 13999770, 129560453, 50314693, 607858250]}, {"realm": 194, "team": "Allies", "end": "2026-12-26T00:00:00+00:00", "metrics": [12033568757, 356839719, 31951862, 147664058, 120803, 31831059, 1235770, 146428288, 8141153, 833936465], "stage2": [12033568757, 310034974, 31870935, 142401211, 120803, 31750132, 1120400, 141280811, 4304481, 592213433]}, {"realm": 462, "team": "Enemies", "end": "2026-12-26T00:00:00+00:00", "metrics": [10858247929, 252507262, 2861412, 42380171, 884037, 1977375, 13185687, 29194484, 31898440, 485007893], "stage2": [10858247929, 222227531, 1915814, 32175068, 55259, 1860555, 3564914, 28610154, 15446866, 337883782]}, {"realm": 674, "team": "Allies", "end": "2026-12-26T00:00:00+00:00", "metrics": [9274672649, 239759462, 1595412, 194328244, 625162, 970250, 94601441, 99726803, 201200119, 530111182], "stage2": [9274672649, 199118880, 990681, 174970698, 94181, 896500, 77292384, 97678314, 131773313, 368173246]}, {"realm": 687, "team": "Enemies", "end": "2026-12-26T00:00:00+00:00", "metrics": [9183140681, 240295012, 1317911, 151539751, 426886, 891025, 66058455, 85481296, 164649224, 568877733], "stage2": [9183140681, 197495930, 1237798, 136291827, 415556, 822242, 54210467, 82081360, 102692611, 391821042]}, {"realm": 541, "team": "Allies", "end": "2026-12-26T00:00:00+00:00", "metrics": [7547921532, 87734924, 4189713, 25172201, 435522, 3754191, 2457432, 22714769, 10878031, 165109004], "stage2": [7547921532, 83026351, 4106209, 25038381, 357074, 3749135, 2355612, 22682769, 8959594, 133179671]}]}, {"kind": "Snapshot", "label": "20261225", "rows": [{"realm": 300, "team": "Allies", "end": "2026-12-25T00:00:00+00:00", "metrics": [15918066330, 30454155, 46289, 4296147, 3251, 43038, 787301, 3508846, 11824713, 152853597], "stage1": [15918066330, 30454155, 46289, 4296147, 3251, 43038, 787301, 3508846, 11824713, 152853597]}, {"realm": 53, "team": "Enemies", "end": "2026-12-25T00:00:00+00:00", "metrics": [15665573917, 5377954, 0, 8821772, 0, 0, 7096962, 1724810, 38118258, 25680404], "stage1": [15665573917, 5377954, 0, 8821772, 0, 0, 7096962, 1724810, 38118258, 25680404]}, {"realm": 349, "team": "Enemies", "end": "2026-12-25T00:00:00+00:00", "metrics": [15189047492, 46708382, 602871, 6848365, 463386, 139485, 3241659, 3606706, 22981267, 167707744], "stage1": [15189047492, 46708382, 602871, 6848365, 463386, 139485, 3241659, 3606706, 22981267, 167707744]}, {"realm": 194, "team": "Allies", "end": "2026-12-25T00:00:00+00:00", "metrics": [14637011774, 46804745, 80927, 4113352, 0, 80927, 115366, 3997986, 3004189, 190464844], "stage1": [14637011774, 46804745, 80927, 4113352, 0, 80927, 115366, 3997986, 3004189, 190464844]}, {"realm": 462, "team": "Enemies", "end": "2026-12-25T00:00:00+00:00", "metrics": [12562928952, 30279731, 945598, 10105482, 828778, 116820, 9523121, 582361, 15810104, 121807636], "stage1": [12562928952, 30279731, 945598, 10105482, 828778, 116820, 9523121, 582361, 15810104, 121807636]}, {"realm": 687, "team": "Enemies", "end": "2026-12-25T00:00:00+00:00", "metrics": [10435484909, 42799082, 80113, 15021778, 11330, 68783, 11621842, 3399936, 59689951, 144528695], "stage1": [10435484909, 42799082, 80113, 15021778, 11330, 68783, 11621842, 3399936, 59689951, 144528695]}, {"realm": 674, "team": "Allies", "end": "2026-12-25T00:00:00+00:00", "metrics": [10224213035, 40640582, 604731, 17979755, 530981, 73750, 15931266, 2048489, 60613789, 133671671], "stage1": [10224213035, 40640582, 604731, 17979755, 530981, 73750, 15931266, 2048489, 60613789, 133671671]}, {"realm": 541, "team": "Allies", "end": "2026-12-25T00:00:00+00:00", "metrics": [8150912934, 4708573, 5056, 84413, 0, 5056, 84413, 0, 909637, 27798825], "stage1": [8150912934, 4708573, 5056, 84413, 0, 5056, 84413, 0, 909637, 27798825]}]}, {"kind": "Snapshot", "label": "20261222", "rows": [{"realm": 53, "team": "Enemies", "end": "2026-12-22T00:00:00+00:00", "metrics": [15572684979, 3879130, 0, 5043742, 0, 0, 3750377, 1293365, 25685041, 17630570]}, {"realm": 300, "team": "Allies", "end": "2026-12-22T00:00:00+00:00", "metrics": [15503210884, 17553321, 4717, 3881842, 0, 4717, 1517071, 2364771, 9316706, 135513176]}, {"realm": 349, "team": "Enemies", "end": "2026-12-22T00:00:00+00:00", "metrics": [14505026076, 34991890, 572048, 7742184, 459319, 112729, 4157483, 3584701, 20954963, 164730699]}, {"realm": 194, "team": "Allies", "end": "2026-12-22T00:00:00+00:00", "metrics": [13884388539, 34962201, 44159, 3862242, 0, 44159, 15426, 3846816, 2667508, 190983845]}, {"realm": 462, "team": "Enemies", "end": "2026-12-22T00:00:00+00:00", "metrics": [12350469499, 16221574, 921947, 7020388, 828778, 93169, 6756845, 263543, 11860541, 91264506]}, {"realm": 687, "team": "Enemies", "end": "2026-12-22T00:00:00+00:00", "metrics": [9823111461, 31754333, 78221, 8673474, 11330, 66891, 5943694, 2729780, 32771019, 142091862]}, {"realm": 674, "team": "Allies", "end": "2026-12-22T00:00:00+00:00", "metrics": [9738869995, 31117137, 526792, 15793277, 458201, 68591, 14011362, 1781915, 55528691, 124199751]}, {"realm": 541, "team": "Allies", "end": "2026-12-22T00:00:00+00:00", "metrics": [8114738290, 2969848, 81293, 133820, 78448, 2845, 101820, 32000, 1205359, 16877289]}]}], "openingPower": {"194": 14754578617, "300": 15932693516, "541": 8035948730, "674": 10377551736, "53": 15674495801, "349": 15480385055, "462": 12772773703, "687": 10312496387}}).then(data=>{
+const enemyIndex=1,ratioIndex=10
 const ratio=(merits,heals)=>merits!=null&&heals>0?merits/heals:null
-const healed=m=>m[7]==null||m[8]==null?null:m[7]+m[8]
-const efficiency=m=>ratio(m[1],healed(m))
+const healed=m=>m[6]==null||m[7]==null?null:m[6]+m[7]
+const efficiency=m=>ratio(m[enemyIndex],healed(m))
 const decimal=v=>v==null?'—':v.toFixed(2)
 for(const period of data.periods){
  for(const r of period.rows)r.metrics[ratioIndex]=efficiency(r.metrics)
@@ -83,38 +82,51 @@ function compare(kind,label,first,last){
  data.periods.push(period)
  return period
 }
-compare('KvK','Whole KvK',exportsByDay[0],exportsByDay.at(-1))
-for(let i=exportsByDay.length-1;i>0;i--){
+// Stage and season counters accumulate from opening. Power is a snapshot.
+const seasonStart='2026-12-18T00:00:00Z'
+const seasonBase={rows:snapshot.map(r=>{
+ const power=data.openingPower[r.realm]
+ const metrics=Array(ratioIndex).fill(0)
+ metrics[0]=power
+ metrics.push(null)
+ return {realm:r.realm,end:seasonStart,metrics}
+})}
+compare('KvK','Whole KvK',seasonBase,exportsByDay.at(-1))
+const zoneOneClose=exportsByDay.find(p=>p.rows.every(r=>r.stage1))
+const zoneOne=compare('Zone','Zone 1',seasonBase,{
+ rows:zoneOneClose.rows.map(r=>({...r,metrics:[...r.stage1,efficiency(r.stage1)]}))
+})
+zoneOne.open=Date.parse(seasonStart)
+// Daily uses one opening interval, then only consecutive COD-tools dates.
+for(let i=exportsByDay.length-1;i>exportsByDay.indexOf(zoneOneClose);i--){
  const a=exportsByDay[i-1],b=exportsByDay[i]
  compare('Daily',dateLabel(b.rows[0].end),time(b)-time(a)===86400000?a:null,b)
 }
-compare('Daily',dateLabel(exportsByDay[0].rows[0].end),null,exportsByDay[0])
-for(let n=1;n<=5;n++){
- const open=n===1?Date.parse('2026-12-21T14:54Z'):bounds[n-2]
- const close=n===1?Date.parse('2026-12-21T15:54Z'):bounds[n-1]
+data.periods.push({...zoneOne,kind:'Daily',multiDay:true})
+for(let n=2;n<=5;n++){
+ const open=bounds[n-2]
+ const close=bounds[n-1]
  const prior=exportsByDay.find(p=>time(p)<=open&&time(p)>open-86400000)
  // Use the same midnight snapshot to close one zone and open the next.
- const cutoff=n===1?close+86400000:Math.floor(close/86400000)*86400000
+ const cutoff=Math.floor(close/86400000)*86400000
  const after=exportsByDay.filter(p=>time(p)>open&&time(p)<=cutoff)
  const last=after.at(-1)||(asOf>=open?prior:null)
- const zone=compare('Zone',n===1?'Zone 1 · Statue':'Zone '+n,prior||after[0],last)
+ const zone=compare('Zone','Zone '+n,prior||after[0],last)
  // Stage 2 reports cumulative combat gains but power is a snapshot.
  if(n===2 && zone.rows.length && zone.rows.every(r=>r.stage2 && r.start_metrics)){
-  zone.officialStage=true
   for(const r of zone.rows){
-   const base=r.end_metrics.slice(0,11).map((v,i)=>i===0?r.start_metrics[0]:v-r.stage2[i])
+   const base=r.end_metrics.slice(0,ratioIndex).map((v,i)=>i===0?r.start_metrics[0]:v-r.stage2[i])
    base[ratioIndex]=efficiency(base)
    r.start_metrics=base
   }
  }
  zone.inProgress=asOf>=open&&asOf<close
  zone.open=open
- zone.partial=!prior||(!zone.inProgress&&(!last||time(last)!==cutoff))
 }
-const fields=['Power','Total merits','Deaths','Healing','Total enemy merits','T4 deaths','T5 deaths','T4 healed','T5 healed','T4 severely wounded','T5 severely wounded','Merits per heal']
+const fields=['Power','Enemy merits','Deaths','Healing','T4 deaths','T5 deaths','T4 healed','T5 healed','T4 severely wounded','T5 severely wounded','Merits per heals']
 const metric=$('#metric')
 fields.forEach((f,i)=>metric.add(new Option(f,i)))
-metric.value='1'
+metric.value=String(enemyIndex)
 const allIds=teams.flatMap(t=>Object.keys(data.realms).filter(k=>data.realms[k]===t))
 // Keep keyboard focus and scroll targets below the pinned filters at every width.
 const filters=$('.realmFilters')
@@ -147,12 +159,14 @@ measure.observe(filters)
 document.querySelectorAll('.context,.scroll table,main').forEach(el=>measure.observe(el))
 window.addEventListener('scroll',pinColumns,{passive:true})
 const presets=[...document.querySelectorAll('.preset')]
-const idsFor=name=>allIds.filter(k=>name==='All realms'||data.realms[k]===name)
+const idsFor=name=>allIds.filter(k=>data.realms[k]===name)
+let filtersApplied=new Set()
 let selectedIds=new Set(allIds)
 const included=r=>selectedIds.has(String(r.realm))
 function applyFilter(ids,anchor){
  const before=anchor.getBoundingClientRect().top
- selectedIds=new Set(ids.length?ids:allIds)
+ filtersApplied=new Set(ids)
+ selectedIds=filtersApplied.size?filtersApplied:new Set(allIds)
  syncFilters()
  render(active)
  const shift=anchor.getBoundingClientRect().top-before
@@ -168,7 +182,7 @@ const choices=allIds.map(k=>{
  button.title=data.tags[k]+' · '+data.realms[k]
  button.setAttribute('aria-label','Realm '+k+' '+button.title)
  button.onclick=()=>{
-  const ids=new Set(selectedIds.size===allIds.length?[]:selectedIds)
+  const ids=new Set(filtersApplied)
   if(ids.has(k))ids.delete(k)
   else ids.add(k)
   applyFilter([...ids],button)
@@ -179,12 +193,15 @@ const choices=allIds.map(k=>{
 function syncFilters(){
  for(const button of presets){
   const ids=idsFor(button.textContent)
-  const match=ids.length===selectedIds.size&&ids.every(k=>selectedIds.has(k))
+  const match=ids.length===filtersApplied.size&&ids.every(k=>filtersApplied.has(k))
   button.setAttribute('aria-pressed',String(match))
  }
- choices.forEach((b,i)=>b.setAttribute('aria-pressed',String(selectedIds.size<allIds.length&&selectedIds.has(allIds[i]))))
+ choices.forEach((b,i)=>b.setAttribute('aria-pressed',String(filtersApplied.has(allIds[i]))))
 }
-for(const button of presets)button.onclick=()=>applyFilter(idsFor(button.textContent),button)
+for(const button of presets)button.onclick=()=>{
+ const clear=button.getAttribute('aria-pressed')==='true'
+ applyFilter(clear?[]:idsFor(button.textContent),button)
+}
 syncFilters()
 metric.onchange=()=>explore(active)
 const dialog=$('dialog')
@@ -210,7 +227,7 @@ function bindRealms(container,rows,period,mode){
    if(!window.getSelection().isCollapsed && el.contains(window.getSelection().anchorNode))return
    const total=r.end_metrics||r.metrics
    const range=r.end?(r.start?dateLabel(r.start)+' – ':'')+dateLabel(r.end)+' UTC':period.label
-   const header=mode==='snapshot'?'':'<th>'+(period.kind==='Daily'?'Daily':'Period')+' change</th>'
+   const header=mode==='snapshot'?'':'<th>'+(period.kind==='Daily'&&!period.multiDay?'Daily':'Period')+' change</th>'
    const lines=fields.map((name,i)=>{
     const delta=difference(total[i],r.start_metrics?.[i])
     return '<tr><th scope="row">'+name+'</th><td>'+exact(total[i])+'</td>'+(header?'<td>'+(delta>0?'+':'')+exact(delta)+'</td>':'')+'</tr>'
@@ -224,9 +241,6 @@ $('dialog button').onclick=()=>$('dialog').close()
 const side=t=>t==='Allies'?'ally':'foe'
 const layouts=[...document.querySelectorAll('[data-layout]')]
 let layout='summary',active,sortIndex=null,direction=-1
-const sortBasis=$('#basis')
-sortBasis.onchange=()=>render(active)
-$('#reset').onclick=()=>{sortIndex=null;render(active)}
 layouts.forEach(button=>button.onclick=()=>{
  layout=button.dataset.layout
  sortIndex=null
@@ -238,6 +252,7 @@ function periodLabel(p){
  const {start,end}=p.rows[0]||{}
  if(!end)return p.label+(p.open>asOf?' (upcoming)':' (no data)')
  const dates=start?new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).formatRange(new Date(start),new Date(end)):dateLabel(end)
+ if(p.kind==='Daily')return dates
  if(p.kind==='Zone')return p.label+' · '+dates
  return dates+(start?' UTC':' (totals only)')
 }
@@ -260,25 +275,27 @@ function explore(period){
  const i=Number(metric.value)
  const perHeal=i===ratioIndex
  const showValue=v=>perHeal?decimal(v):fmt(v,true)
- $('#explorer h2').textContent=perHeal?'Merits per heal by realm':'Change by realm'
- const headings=perHeal?['Merits earned','T4 + T5 healed','Merits per heal','']:['Start','End','Change','Share']
+ $('#explorer h2').textContent=perHeal?'Enemy merits per heal by realm':'Change by realm'
+ const headings=perHeal?['Enemy merits','T4 + T5 healed','Merits per heals','']:['Start','End','Change','Share']
  const head=$('#detailTable thead tr')
  headings.forEach((text,j)=>{head.cells[j+2].textContent=text;head.cells[j+2].hidden=!text})
  const items=period.rows.filter(included).map(r=>{
   if(perHeal){
-   const first=difference(r.end_metrics[1],r.start_metrics[1])
+   const first=difference(r.end_metrics[enemyIndex],r.start_metrics[enemyIndex])
    const last=difference(healed(r.end_metrics),healed(r.start_metrics))
    return {...r,first,last,change:ratio(first,last)}
   }
   const start=r.start_metrics?.[i],end=r.end_metrics?.[i]
   return {...r,first:start,last:end,change:difference(end,start)}
  }).filter(r=>r.change!=null).sort((a,b)=>b.change-a.change)
+ const unavailable=!items.length && !perHeal
+ $('#readout').hidden=unavailable
  const combined=perHeal?ratio(sum(items.map(r=>r.first)),sum(items.map(r=>r.last))):sum(items.map(r=>r.change))
  const magnitude=Math.max(1,...items.map(r=>Math.abs(r.change)))
  const share=r=>combined>0&&items.every(x=>x.change>=0)?(100*r.change/combined).toFixed(1)+'%':'—'
  const lead=perHeal?items[0]:items.find(r=>r.change!==0&&Math.abs(r.change)===magnitude)
  $('#windowNote').hidden=!perHeal
- $('#plot').innerHTML=items.map(r=>'<button type="button" data-realm="'+r.realm+'" class="rank '+(stale(r.realm,period)?'stale ':'')+(r.team==='Allies'?'ally':'foe')+'" title="'+exact(r.change)+'"><strong>#'+r.realm+'</strong><span><i style="width:'+100*Math.abs(r.change)/magnitude+'%"></i></span><b>'+showValue(r.change)+'</b>'+status(r.realm,period)+'</button>').join('')||(perHeal?'<p>No positive healing in this period.</p>':'<p>Waiting for both boundary scans.</p>')
+ $('#plot').innerHTML=items.map(r=>'<button type="button" data-realm="'+r.realm+'" class="rank '+(stale(r.realm,period)?'stale ':'')+(r.team==='Allies'?'ally':'foe')+'" title="'+exact(r.change)+'"><strong>#'+r.realm+'</strong><span><i style="width:'+100*Math.abs(r.change)/magnitude+'%"></i></span><b>'+showValue(r.change)+'</b>'+status(r.realm,period)+'</button>').join('')||(perHeal?'<p>No positive healing in this period.</p>':'—')
  $('#readout').innerHTML='<h2>'+showValue(combined)+'</h2><p>'+(perHeal?'Combined ratio':'Net change')+' across '+items.length+(items.length===1?' realm':' realms')+'</p>'+(lead?'<p>'+(perHeal?'Highest ratio':'Largest move')+'<br><strong>#'+lead.realm+' · '+showValue(lead.change)+'</strong></p>':'')
  const range=r=>dateLabel(r.start)+' – '+dateLabel(r.end)
  const spans=items.map(range)
@@ -298,19 +315,11 @@ $('#freshness').textContent=missing.length?'Older scans · '+missing.map(k=>'#'+
 const {kind,label}=period
 const {start,end}=period.rows[0]||{}
 const overview=!!start
-const scope=kind==='Daily'?'daily':kind==='Zone'?'zone':'KvK'
+const scope=period.multiDay?'period':kind==='Daily'?'daily':kind==='Zone'?'zone':'KvK'
 const changeLabel=scope[0].toUpperCase()+scope.slice(1)+' change'
-$('#subtitle').textContent=selectedIds.size+(selectedIds.size===1?' realm':' realms')+ ' · COD-tools · UTC export dates'
 $('#explorer').hidden=!overview
-$('#overview').textContent=!end?label:overview?'Totals & '+scope+' change':'Snapshot totals'
-$('#coverage').textContent=end?selectedIds.size+' of '+allIds.length+' realms':''
-sortBasis.options[1].textContent=changeLabel
 const notes=[]
-if(period.officialStage)notes.push('Stage 2 combat gains come from COD-tools. Starting counters equal All minus Stage 2. Power uses the opening date export.')
 if(kind==='Daily'&&!overview)notes.push('Daily change needs an export for '+dateLabel(new Date(Date.parse(end)-86400000).toISOString())+'.')
-if(kind==='Zone'&&end&&period.partial)notes.push('Partial zone coverage. Only available exports are compared.')
-if(kind!=='Daily'&&end&&!overview)notes.push('A second export is needed to calculate changes.')
-if(kind==='KvK'&&overview)notes.push('Changes start at the first available COD-tools export.')
 $('#sourceNote').textContent=notes.join(' ')
 $('#sourceNote').hidden=!notes.length
 if(overview)explore(period)
@@ -319,21 +328,18 @@ const rows=period.rows.filter(included).map(r=>({
 }))
 const visibleTeams=teams.filter(t=>idsFor(t).some(k=>selectedIds.has(k)))
 $('table').classList.toggle('compact',layout==='summary')
-const cols=layout==='summary'?[0,1,2,3,ratioIndex]:[4,5,6,7,8,9,10]
+const cols=layout==='summary'?[0,enemyIndex,3,ratioIndex,2]:[4,5,6,7,8,9]
 layouts.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.layout===layout)))
 function cell(t,d,i){
  const format=i===ratioIndex?decimal:fmt
  const value='<span class="'+(t===0?'zero':'value')+'">'+format(t)+'</span>'
  if(!overview)return value
- const lower=[2,5,6,9,10].includes(i)
+ const lower=[2,4,5,8,9].includes(i)
  const tone=!d?'flat':(d<0)===lower?'good':'bad'
  const arrow=d>0?'+':d<0?'-':''
  const change=d==null?'—':arrow+format(Math.abs(d))
  return value+'<span class="change '+tone+'">'+change+'</span>'
 }
-const sortChanges=overview&&sortBasis.value==='change'
-$('#sortOptions').style.visibility=overview?'visible':'hidden'
-$('#reset').disabled=sortIndex===null
 $('#breakdown').hidden=!period.rows.length
 $('section').hidden=!rows.length
 $('#waiting').hidden=!!rows.length
@@ -343,7 +349,6 @@ if(kind==='Zone'){
 }
 if(!rows.length&&period.rows.length)$('#waiting').textContent='No scans for this selection. Choose another realm or period.'
 if(!period.rows.length){$('table[aria-label="Realm metrics"]').replaceChildren();return}
-$('#period').textContent=[layout==='summary'?'Summary':'T4–T5 detail',overview?changeLabel:'Totals',period.inProgress?label+' in progress':''].filter(Boolean).join(' · ')
 function aggregate(team){
  const selected=rows.filter(r=>r.team===team)
  const complete=selected.length===idsFor(team).filter(k=>selectedIds.has(k)).length
@@ -383,7 +388,7 @@ const entries=visibleTeams.flatMap(t=>idsFor(t).filter(k=>selectedIds.has(k))
 function key({k,r}){
  if(sortIndex===0)return Number(k)
  if(!r)return null
- return (sortChanges?r.metrics:(r.end_metrics||r.metrics))[cols[sortIndex-1]]
+ return r.end_metrics[cols[sortIndex-1]]
 }
 if(sortIndex!==null)entries.sort((a,b)=>{
  const x=key(a),y=key(b)
@@ -410,7 +415,7 @@ const head=headers.map((h,i)=>{
  const selected=i===sortIndex
  const order=selected?(direction===1?'ascending':'descending'):'none'
  const arrow=selected?(direction===1?'asc':'desc'):'both'
- const basis=i>0?(sortChanges?' change':' total'):''
+ const basis=i>0?' total':''
  return '<th scope="col" aria-sort="'+order+'"><button data-sort="'+i+'" title="Sort by '+h+basis+'">'+h+' <span aria-hidden="true" class="sort-icon '+arrow+'"></span></button></th>'
 }).join('')
 $('table').innerHTML='<thead><tr>'+head+'</tr></thead><tbody>'+body+'</tbody>'
@@ -420,8 +425,10 @@ $('table').onclick=event=>{
  const button=event.target.closest('button[data-sort]')
  if(!button)return
  const index=Number(button.dataset.sort)
- direction=sortIndex===index?-direction:(index===0?1:-1)
- sortIndex=index
+ const initial=index===0?1:-1
+ if(sortIndex!==index){sortIndex=index;direction=initial}
+ else if(direction===initial)direction=-initial
+ else sortIndex=null
  render(period)
  $('button[data-sort="'+index+'"]').focus({preventScroll:true})
 }

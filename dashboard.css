@@ -5,7 +5,6 @@
   --soft:#efefed;
   --rule:#e4e4e1;
   --hover:#e6e6e2;
-  --selected:#d9d9d4;
   --ally:#171716;
   --enemy:#81817c;
   scrollbar-gutter:stable;
@@ -25,7 +24,7 @@ h1,h2,h3,p {margin:0}
 h1 {font-size:clamp(23px,4vw,44px);line-height:1.08;letter-spacing:-.055em}
 h2 {font-size:22px;letter-spacing:-.04em}
 h3 {font-size:17px;letter-spacing:-.025em}
-p,#period,#sortOptions {color:var(--muted);font-size:14px}
+p {color:var(--muted);font-size:14px}
 p {margin-top:6px}
 button,select,summary {font:inherit;font-weight:500;cursor:pointer;min-height:44px;color:inherit}
 button,select {background:var(--soft);border:0;border-radius:7px;padding:8px 14px}
@@ -33,7 +32,7 @@ select {max-width:100%;padding-right:10px}
 button:enabled:hover,select:hover {background:var(--hover)}
 button:disabled {color:var(--muted);cursor:default;background:transparent}
 :focus-visible {outline:2px solid var(--ink);outline-offset:-2px}
-header,nav,.line,.sorting,.switch,nav div,#sortOptions {display:flex;align-items:center;gap:8px}
+header,nav,.line,.switch,nav div {display:flex;align-items:center;gap:8px}
 header,nav,.line {justify-content:space-between}
 header {align-items:flex-start}
 header button {background:var(--ink);color:white;display:flex;align-items:center;gap:9px;white-space:nowrap;outline-offset:3px}
@@ -49,14 +48,35 @@ header button:hover:enabled {background:#353533}
   z-index:4;
   background:var(--paper);
   border-bottom:1px solid var(--rule);
-  grid-template-columns:minmax(0,1fr) 112px;
+  grid-template-columns:minmax(0,1fr);
   padding:10px 0;
   margin:14px 0 17px;
 }
 nav {justify-content:start;gap:16px;min-width:0}
-nav div {gap:0;background:var(--soft);border-radius:8px}
+nav div {
+  position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(3,1fr);
+  gap:0;background:var(--soft);border-radius:8px;
+}
+nav div::before {
+  content:"";position:absolute;inset:0 auto 0 0;width:calc(100% / 3);
+  background:var(--ink);border-radius:8px;pointer-events:none;
+  transition:transform 180ms ease-in-out;
+}
+nav div:has([data-kind="Zone"][aria-pressed=true])::before {transform:translateX(100%)}
+nav div:has([data-kind="KvK"][aria-pressed=true])::before {transform:translateX(200%)}
+.realmFilters nav button {
+  position:relative;background:transparent;box-shadow:none;
+  transition:color 150ms ease-in-out;
+}
+.realmFilters nav button[aria-pressed=true] {color:white;box-shadow:none}
+.realmFilters nav button:focus-visible {outline-offset:2px}
+.realmFilters nav button:enabled:hover {background:transparent}
+.realmFilters nav button[aria-pressed=false]:hover {background:rgb(0 0 0 / 5%)}
 nav button {white-space:nowrap;font-weight:600}
-nav button[aria-pressed=true] {background:var(--ink);color:white;outline-offset:2px}
+.realmFilters button,.realmFilters select {background:var(--paper)}
+.realmFilters select {box-shadow:inset 0 0 0 1px var(--rule)}
+.realmFilters button[aria-pressed=true] {box-shadow:inset 0 0 0 1px var(--ink)}
+.realmFilters button:enabled:hover,.realmFilters select:hover {background:var(--hover)}
 nav select,#fixedPeriod {width:260px;min-width:0}
 #fixedPeriod {display:flex;align-items:center;min-height:44px;padding-inline:14px}
 .team {grid-column:1/-1;grid-template-columns:112px repeat(4,minmax(0,1fr))}
@@ -64,14 +84,29 @@ nav select,#fixedPeriod {width:260px;min-width:0}
 .realmFilters button {font-size:14px}
 .team button,.preset {padding:6px 1px}
 .preset {font-weight:600}
-.team .preset {background:transparent;text-align:left;padding-left:10px}
-.team .preset:hover {background:var(--soft)}
+.team .preset {text-align:left;padding-left:10px}
+.team:has(> .preset:is(:hover,:focus-visible)) {background:var(--hover);border-radius:7px}
+.team:has(> .preset:is(:hover,:focus-visible)) > button {background:var(--hover)}
 .team span {color:var(--muted);margin-left:4px}
-.realmFilters .preset[aria-pressed=true],.team button[aria-pressed=true] {background:var(--selected);box-shadow:inset 0 0 0 1px var(--ink)}
 .team [aria-pressed=true] span {color:inherit}
-.realmFilters>.preset[aria-pressed=true]::before {content:"";display:inline-block;width:8px;height:4px;border:solid currentColor;border-width:0 0 1.5px 1.5px;transform:translateY(-3px) rotate(-45deg);margin-right:7px}
 section {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px;margin-top:16px}
-.loading {grid-column:1/-1;min-height:180px;background:var(--soft);padding:20px}
+.loading {grid-column:1/-1;display:grid;gap:1px;opacity:0;animation:reveal 0s 150ms forwards}
+.loading span {height:58px;position:relative;overflow:hidden;border-bottom:1px solid var(--rule)}
+.loading span::before,.loading span::after {content:"";position:absolute;inset:0}
+.loading span::before {
+  background:linear-gradient(to right,var(--soft) 72%,transparent 72%) 0 50% / max(16.6667%,95px) 15px repeat-x;
+}
+.loading span::after {
+  background:linear-gradient(100deg,transparent 30%,rgb(255 255 255 / 80%) 50%,transparent 70%);
+  animation:sweep 1.4s linear infinite;
+}
+@keyframes reveal {to {opacity:1}}
+@keyframes sweep {from {transform:translateX(-100%)} to {transform:translateX(100%)}}
+@media(prefers-reduced-motion:reduce){
+  nav div::before,.realmFilters nav button {transition:none}
+  .loading {opacity:1;animation:none}
+  .loading span::after {display:none}
+}
 article .line {margin-top:12px;font-size:14px}
 article .line>span:last-child {text-align:right;font-size:17px;font-weight:600;letter-spacing:-.02em}
 .bar,.rank>span:first-of-type {height:5px;background:var(--soft);margin-top:5px;border-radius:2px}
@@ -83,9 +118,9 @@ i {display:block;background:var(--series);height:100%;border-radius:inherit}
 .good {color:#216342}
 .bad {color:#a03930}
 #breakdown,#explorer,details {margin-top:30px;padding-top:24px;border-top:1px solid var(--rule)}
-.sorting {flex-wrap:wrap;margin:10px 0}
-.switch {margin-right:auto}
-#sortOptions select {width:140px;color:var(--ink)}
+#breakdown {margin-top:0;padding-top:0;border-top:0}
+#breakdown .context {align-items:center;padding:0}
+.realmFilters {margin-bottom:4px}
 .scroll,#numbers {overflow:auto;scrollbar-width:thin;scrollbar-color:#aaa9a4 var(--soft)}
 table {width:100%;border-spacing:0;text-align:right;font-size:15px}
 td,th {padding:10px 8px;border-bottom:1px solid var(--rule);white-space:nowrap}
@@ -151,12 +186,12 @@ dialog img {width:100%;height:auto;margin-top:12px}
   section {gap:32px}
 }
 @media(max-width:850px) {
-  .realmFilters {grid-template-columns:minmax(0,1fr) 104px;grid-template-rows:44px 44px;margin-top:6px}
-  nav {display:grid;grid-column:1/-1;grid-row:1/3;grid-template-rows:44px 44px;grid-template-columns:subgrid;gap:inherit}
+  .realmFilters {margin-top:6px}
+  nav {display:grid;grid-template-rows:44px 44px;grid-template-columns:minmax(0,1fr);gap:inherit}
   nav div {grid-column:1/-1}
-  nav button {flex:auto;padding-inline:4px}
+  nav button {padding-inline:2px}
+  .realmFilters nav button {font-size:clamp(12px,3.55vw,14px)}
   nav select,#fixedPeriod {min-height:44px;width:100%;font-size:14px;padding-inline:6px}
-  .realmFilters>.preset {grid-column:2;grid-row:2;z-index:1}
   .team {grid-template-columns:1.2fr repeat(4,minmax(0,1fr))}
   .team .preset {padding-left:0;text-align:center}
 }
@@ -170,7 +205,7 @@ dialog img {width:100%;height:auto;margin-top:12px}
   header button {font-size:14px;padding-inline:10px}
   header svg {display:none}
   #subtitle {font-size:13px}
-  .switch {width:100%;justify-content:space-between}
+  .switch {gap:12px;font-size:13px}
   .filters select {width:100%;font-size:16px}
   .team span {display:block;margin-left:0}
   .team button {font-size:13px}
@@ -178,8 +213,6 @@ dialog img {width:100%;height:auto;margin-top:12px}
   article .line {gap:2px}
   article .line>span:last-child {font-size:15px}
   .lead,.change {font-size:13px}
-  #sortOptions {margin-right:auto}
-  #reset {padding-inline:6px;font-size:14px}
   #numbers td,#numbers th {font-size:13px;padding:8px 3px}
 }
 @media(max-width:365px) {
@@ -187,7 +220,6 @@ dialog img {width:100%;height:auto;margin-top:12px}
   .team,.realmFilters {gap:3px}
   .team button,article .line {font-size:12px}
   section {column-gap:9px}
-  #sortOptions select {width:116px;padding-inline:4px}
 }
 #breakdown :is(button,select),#explorer :is(button,select),summary {scroll-margin-top:calc(var(--filter-height,0px) + var(--context-height,0px) + 8px)}
 #breakdown tbody button,#explorer tbody button {scroll-margin-top:calc(var(--filter-height,0px) + var(--context-height,0px) + var(--columns-height,0px) + 8px)}
