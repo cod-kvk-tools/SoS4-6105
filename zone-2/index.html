@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-snIoXymi7Ne5RI7SesHaXIY1Lj55uxK0xHvx8+YEf4c='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>Zone 2 • Realm 674 Leadership</title>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-F9BeSgs1+P8xU4185HpS2N/5Azjqe33COUZ7VHlOr8k='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>Zone 2 • Realm 674 Leadership</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#111110;--muted:#64645f;--accent:#111110;--line:#e4e4e1;--soft:#efefed;--pad:36px;color:var(--ink);font:15px/1.4 "Helvetica Neue",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;background:#d4d3ce}
@@ -31,7 +31,7 @@ h1{font-size:clamp(23px,4vw,40px);letter-spacing:-.04em;font-weight:700;line-hei
 .search{border:1px solid #d4d3ce;border-radius:8px;height:43px;padding:0 12px;color:var(--muted);gap:8px}
 .search input{border:none;background:transparent;outline:0;min-width:0;width:180px;color:var(--ink)}.search:focus-within{outline:2px solid var(--accent)}
 #columns,#grid{overflow-x:auto;scrollbar-width:thin}#columns{scrollbar-width:none;overflow-y:hidden}#columns::-webkit-scrollbar{display:none}
-.row{display:grid;grid-template-columns: minmax(245px,2fr) minmax(150px,1.3fr) repeat(4,minmax(118px,1fr)) 34px;gap:0;min-width:920px;width:100%;text-align:right;background:white;border-bottom:1px solid var(--line);font-size:15px}
+.row{display:grid;grid-template-columns: minmax(245px,2fr) minmax(118px,1fr) minmax(150px,1.3fr) repeat(3,minmax(118px,1fr)) 34px;gap:0;min-width:920px;width:100%;text-align:right;background:white;border-bottom:1px solid var(--line);font-size:15px}
 .row>*{padding:0 10px;min-width:0}.row .player,.row .first{position:sticky;left:0;z-index:1;background:inherit;text-align:left;padding-left:4px}
 .row .player{min-height:56px;line-height:1.25;overflow-wrap:anywhere;font-weight:500}.rank{color:var(--muted);font-size:14px;min-width:27px;text-align:center;font-weight:500}
 .row.head{background:#ffffff;border-top:1px solid var(--line);color:#64645f}
@@ -91,6 +91,13 @@ body{max-width:1100px}.metric svg{fill:#efb441;stroke:var(--ink)}.outline,select
 .bars .pick span{color:inherit}.bars .pick small{text-decoration:underline;text-underline-offset:3px}
 .bars button:hover .column{opacity:.78}.chart .legend{font-size:13px;gap:12px}
 @media(max-width:900px){.topline{flex-wrap:wrap;gap:4px}.chart .legend{order:3;flex-basis:100%}}
+.tier{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:14px;white-space:nowrap;margin-right:8px}
+#tiers{color:var(--ink)}#tiers button{padding:0 14px;font-size:14px}
+.meter{width:100%;background:transparent}
+@media(max-width:960px){.tier{gap:7px;margin:0}#tiers button{padding:0 10px}.search{width:190px}}
+@media(max-width:820px){.lead{flex-direction:column;align-items:stretch;gap:8px;padding:12px 0}.lead>div:first-child{display:flex;align-items:baseline;gap:10px}.search{flex:1;width:auto}.actions{flex-wrap:wrap}}
+@media(max-width:600px){.tier{width:100%;order:3;justify-content:space-between}#tiers{width:auto}#tiers button{flex:auto;min-height:36px}.search{flex-basis:65%}}
+@media(max-width:355px){#tiers button{padding:0 8px}.tier{font-size:13px}}
 </style></head>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
@@ -114,15 +121,15 @@ body{max-width:1100px}.metric svg{fill:#efb441;stroke:var(--ink)}.outline,select
 </section>
 <section id="ranking">
 <div class="pinned"><div class="lead"><div><h2>Leaderboard</h2><p class="sub" id="count" aria-live="polite"></p></div>
-<div class="actions"><label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="find" type="search" placeholder="Player name" aria-label="Search main player" autocomplete="off"></label>
+<div class="actions"><div class="tier"><span>Deaths &amp; heals</span><div class="switch" id="tiers" role="group" aria-label="Deaths and healing tiers"><button data-tier="both">T4 + T5</button><button data-tier="4">T4</button><button data-tier="5">T5</button></div></div><label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="find" type="search" placeholder="Player name" aria-label="Search main player" autocomplete="off"></label>
 
 <button id="reset" class="outline" aria-label="Reset filters" title="Reset filters"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1.8 7M4 4v6h6"/></svg></button></div></div>
 <div id="columns"><div class="row head" id="labels"></div></div></div>
 <div id="grid" tabindex="0" aria-label="Scrollable player rankings"><div id="list"></div></div>
 <div id="empty" hidden>No matching accounts.<button id="clear">Clear search</button></div></section>
 <details><summary>Coverage and calculations</summary><p id="coverage"></p>
-<p>CODTools player exports for December 25–29, 2026. Each main includes its mapped accounts. Rank follows enemy merits even when you sort another column. The bars under enemy merits show main and linked contributions. A thin gold tick marks a small linked contribution. Power is the closing sum. Change uses the previous close, starting December 24 for the full zone. A dash means a comparison is incomplete.</p>
-<p>Deaths and healing combine T4 and T5. Merits per power divides the selected gains by closing power. Linked accounts are shown as a combined contribution. Open a row for exact values.</p></details>
+<p>CODTools player exports for December 25–29, 2026. Each main includes its mapped accounts. Rank follows enemy merits even when you sort another column. The bars under enemy merits show main and linked contributions. Each full bar represents one player’s enemy merits. Zero merits have no bar. Power is the closing sum. Change uses the previous close, starting December 24 for the full zone. A dash means a comparison is incomplete.</p>
+<p>Deaths and healing use both tiers by default. Choose T4 or T5 to isolate a tier. Merits per power divides the selected gains by closing power. Linked accounts are shown as a combined contribution. Open a row for exact values.</p></details>
 </main>
 <dialog id="panel" aria-labelledby="name"><div class="panelhead"><div><h2 id="name"></h2><p class="sub" id="meta"></p></div><button id="close" aria-label="Close details"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div><div id="detail"></div></dialog>
 <script>
@@ -133,12 +140,12 @@ const exact=n=>n==null?'—':n.toLocaleString('en-US'),short=n=>n==null?'—':Ma
 const percent=n=>n==null?'—':(100*n).toFixed(2)+'%',signed=(n,f=short)=>n==null?'—':(n>0?'+':'')+f(n)
 const icon=(id,reverse=false)=>'<svg aria-hidden="true" '+(reverse?'style="transform:rotate(180deg)"':'')+'><use href="#'+id+'"/></svg>'
 const titles={merits:'Enemy merits',dead:'Deaths',heal:'Healed',ratio:'Merits / power',power:'Power',delta:'Power change',d4:'T4 deaths',d5:'T5 deaths',h4:'T4 healed',h5:'T5 healed',w4:'T4 severe',w5:'T5 severe',accounts:'Accounts',name:'Player'}
-const cols=['merits','power','ratio','dead','heal']
+const cols=['power','merits','ratio','dead','heal']
 function account(a,d){
  const v=d?a.d[d-24]:a.z,prev=a.d[d?d-25:0]
  if(!v)return null
  const [power,merits,d4,d5,h4,h5,w4,w5]=v
- return {power,merits,d4,d5,h4,h5,w4,w5,dead:d4+d5,heal:h4+h5,delta:a.deltas?a.deltas[d?d-24:0]:(prev?power-prev[0]:null)}
+ return {power,merits,d4,d5,h4,h5,w4,w5,dead:byTier(d4,d5),heal:byTier(h4,h5),delta:a.deltas?a.deltas[d?d-24:0]:(prev?power-prev[0]:null)}
 }
 function sum(rows){
  const r={}
@@ -148,6 +155,19 @@ function sum(rows){
 }
 const norm=v=>v.normalize('NFKC').toLowerCase().replace(/\s+/g,' ')
 const periods={}
+const byTier=(a,b)=>state.tier==='4'?a:state.tier==='5'?b:a+b
+let loadedTier
+function prepare(){
+ if(loadedTier===state.tier)return
+ loadedTier=state.tier
+ const prefix=state.tier==='both'?'':'T'+state.tier+' '
+ titles.dead=prefix+'Deaths'
+ titles.heal=prefix+'Healed'
+ for(const [id,k] of [['deaths','dead'],['heals','heal']]){
+  $(id).previousElementSibling.lastChild.textContent=titles[k]
+  $('measure').querySelector('[value="'+k+'"]').textContent=titles[k]
+ }
+ for(const b of $('tiers').children)b.setAttribute('aria-pressed',b.dataset.tier===state.tier)
 for(const d of [0,...days]){
  let rows=data.players.map(p=>{
  const a=p.a.map(x=>account(x,d)).filter(Boolean)
@@ -155,11 +175,13 @@ for(const d of [0,...days]){
  }).sort((a,b)=>b.merits-a.merits||a.id.localeCompare(b.id))
  rows.forEach((x,i)=>x.rank=i+1);periods[d]=rows
 }
+}
 let state,shown
-const defaults={day:0,metric:'merits',sort:'merits',dir:'desc',q:''}
+const defaults={tier:"both",day:0,metric:'merits',sort:'merits',dir:'desc',q:''}
 function restore(){
  const u=new URLSearchParams(location.hash.slice(1));state={...defaults}
  for(const k in defaults)if(u.has(k))state[k]=u.get(k)
+ if(!['both','4','5'].includes(state.tier))state.tier='both'
  state.day=days.includes(+state.day)?+state.day:0
 
  if(!['merits','dead','heal'].includes(state.metric))state.metric='merits'
@@ -206,9 +228,11 @@ document.addEventListener('focusin',e=>showTip(e.target.matches(':focus-visible'
 document.addEventListener('focusout',hideTip)
 document.addEventListener('scroll',hideTip,true)
 document.addEventListener('keydown',e=>{if(e.key==='Escape')hideTip()})
-function stack(x,k,d,peak){
+function stack(x,k,d){
  const [main,linked]=shares(x,k,d),desc=shareText(main,linked)
- return '<span class="stack" data-tip="'+desc+'" aria-label="'+desc+'"><b style="width:'+100*main/peak+'%"></b><i style="width:'+100*linked/peak+'%;min-width:'+(linked?2:0)+'px"></i></span>'
+ if(!x[k])return ''
+ return '<span class="stack" data-tip="'+desc+'" aria-label="'+desc+'"><b style="flex:'+main+' 1 0"></b><i style="flex:'+linked+' 1 0"></i></span>'
+
 }
 
 const match=r=>r.search.includes(norm(state.q.trim()))
@@ -217,6 +241,7 @@ const val=(x,k)=>k==='ratio'?percent(x):k==='delta'?signed(x,exact):exact(x)
 const label=d=>d?'Dec '+d:'Full zone'
 const period=d=>(d?d:'25–29')+' Dec 2026 UTC'
 function render(){
+ prepare()
  hideTip()
  let {day,metric,sort,dir}=state,r=periods[day].filter(match),total=sum(r)
  $('measure').value=metric
@@ -237,11 +262,11 @@ function render(){
  const header=k=>'<button class="th '+(k==='name'?'first ':'')+(sort===k?'active':'')+'" data-key="'+k+'" aria-label="Sort by '+titles[k]+(k===sort?', currently '+(dir==='asc'?'ascending':'descending'):'')+'">'+(k==='name'?'<span class="rank">#</span>':'')+titles[k]+icon(k===sort?'down':'sort',dir==='asc'&&k===sort)+'</button>'
  $('labels').innerHTML=['name',...cols].map(header).join('')+'<span></span>'
  shown=r.sort((a,b)=>a[sort]==null&&b[sort]!=null?1:b[sort]==null&&a[sort]!=null?-1:(dir==='asc'?1:-1)*(sort==='name'?a.name.localeCompare(b.name):a[sort]-b[sort])||a.rank-b.rank)
- const peak=Math.max(1,...shown.map(x=>x.merits))
+
  $('list').innerHTML=shown.map(x=>{
  const cells=cols.map(k=>{
   const attr=k==='merits'?'data-tip="'+shareText(...shares(x,k,day))+'"':'title="'+val(x[k],k)+'"'
-  return '<span class="'+(k===sort?'sorted':'')+'" '+attr+'>'+fmt(x[k],k)+(k==='merits'?'<span class="meter">'+stack(x,k,day,peak)+'</span>':'')+'</span>'
+  return '<span class="'+(k===sort?'sorted':'')+'" '+attr+'>'+fmt(x[k],k)+(k==='merits'?'<span class="meter">'+stack(x,k,day)+'</span>':'')+'</span>'
  }).join('')
  return '<button class="row" data-id="'+x.id+'"><span class="player"><span class="rank">'+x.rank+'</span>'+esc(x.name)+'</span>'+cells+'<span class="chev">'+icon('next')+'</span></button>'
  }).join('')
@@ -252,10 +277,10 @@ function details(x){
  const d=state.day
  $('name').textContent=x.name;$('meta').textContent=period(d)+'   '+x.accounts+' accounts'
  function table(title,heads,rows){return '<h3>'+title+'</h3><div class="x"><table><thead><tr>'+heads.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(t=>'<td>'+t+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
- const line=(n,y)=>[n,...['merits','dead','heal','power'].map(k=>exact(y?.[k]))]
- const heads=['Enemy merits','Deaths','Healed','Power']
+ const line=(n,y)=>[n,...['power','merits','dead','heal'].map(k=>exact(y?.[k]))]
+ const heads=[titles.power,titles.merits,titles.dead,titles.heal]
  const k=state.metric,[main,linked]=shares(x,k,d)
- $('detail').innerHTML='<h3>'+titles[k]+'</h3><p class="sub">'+esc(shareText(main,linked))+'</p><div class="dialogbar">'+stack(x,k,d,Math.max(1,x[k]))+'</div><div class="legend splitline"><span>Main <b>'+exact(main)+'</b></span><span>Linked <b>'+exact(linked)+'</b></span></div>'+table('Troop tiers',['Tier','Deaths','Healed','Severely wounded'],['4','5'].map(k=>['T'+k,exact(x['d'+k]),exact(x['h'+k]),exact(x['w'+k])]))+
+ $('detail').innerHTML='<h3>'+titles[k]+'</h3><p class="sub">'+esc(shareText(main,linked))+'</p><div class="dialogbar">'+stack(x,k,d)+'</div><div class="legend splitline"><span>Main <b>'+exact(main)+'</b></span><span>Linked <b>'+exact(linked)+'</b></span></div>'+table('Troop tiers',['Tier','Deaths','Healed','Severely wounded'],['4','5'].map(k=>['T'+k,exact(x['d'+k]),exact(x['h'+k]),exact(x['w'+k])]))+
  table('Accounts',['Account',...heads],[line('<b>Combined</b>',x),...x.p.a.map(a=>line(esc(a.n),account(a,d)))])+
  table('Daily activity',['Date UTC',...heads],days.map(t=>line(label(t),periods[t].find(r=>r.id===x.id))))+'<p class="sub">Power change for '+label(d)+' &nbsp; '+signed(x.delta,exact)+'</p>'
  $('panel').showModal();$('panel').scrollTop=0
@@ -265,6 +290,7 @@ for(const id of ['dates','bars'])$(id).onclick=e=>{let b=e.target.closest('butto
 $('labels').onclick=e=>{let k=e.target.closest('button')?.dataset.key;if(!k)return;update({sort:k,dir:k===state.sort?(state.dir==='asc'?'desc':'asc'):k==='name'?'asc':'desc'});$('labels').querySelector('[data-key="'+k+'"]').focus({preventScroll:true})}
 $('find').oninput=e=>update({q:e.target.value},true)
 
+$('tiers').onclick=e=>{if(e.target.dataset.tier)update({tier:e.target.dataset.tier})}
 $('measure').onchange=e=>update({metric:e.target.value})
 $('list').onclick=e=>{let b=e.target.closest('button');if(b)details(shown.find(x=>x.id===b.dataset.id))}
 $('close').onclick=()=>$('panel').close()
@@ -273,9 +299,10 @@ $('clear').onclick=()=>{$('find').value='';update({q:''});$('find').focus()}
 $('grid').onscroll=()=>$('columns').scrollLeft=$('grid').scrollLeft
 $('columns').onscroll=()=>$('grid').scrollLeft=$('columns').scrollLeft
 $('export').onclick=()=>{
- const keys=['merits','power','ratio','dead','heal','d4','d5','h4','h5','w4','w5','delta','accounts']
- const csv=[['Rank','Player',...keys.map(k=>titles[k])],...shown.map(x=>[x.rank,x.name,...keys.map(k=>x[k])])].map(r=>r.map(v=>'"'+(typeof v==='string'&&/^[=+@\-]/.test(v)?"'":'')+String(v??'').replaceAll('"','""')+'"').join(',')).join('\r\n')
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='674-Zone2-Dec-'+(state.day||'25-29')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+ const keys=['power','merits','ratio','dead','heal','d4','d5','h4','h5','w4','w5','delta','accounts']
+ const exportKeys=state.tier==='both'?keys:keys.filter(k=>!['d'+state.tier,'h'+state.tier].includes(k))
+ const csv=[['Rank','Player',...exportKeys.map(k=>titles[k])],...shown.map(x=>[x.rank,x.name,...exportKeys.map(k=>x[k])])].map(r=>r.map(v=>'"'+(typeof v==='string'&&/^[=+@\-]/.test(v)?"'":'')+String(v??'').replaceAll('"','""')+'"').join(',')).join('\r\n')
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='674-Zone2-Dec-'+(state.day||'25-29')+(state.tier==='both'?'':'-T'+state.tier)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 }
 history.scrollRestoration='manual';window.addEventListener('popstate',restore)
 $('grid').addEventListener('keydown',e=>{
