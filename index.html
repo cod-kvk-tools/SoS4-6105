@@ -1,10 +1,10 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+L5u1b/P+bJSCZ1AyzQB95g5+GxsSn6l6/2rk2yzyO8='; style-src 'self' 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><link rel="icon" href="data:,"><title>Realm Stats</title>
-<link rel="stylesheet" href="dashboard.css?v=8211cf925a">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-E4w6++eMmaSKQByCGhMbdn1kL4xBiEMqXXqJCMNJeOc='; style-src 'self' 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><link rel="icon" href="data:,"><title>Realm Stats</title>
+<link rel="stylesheet" href="dashboard.css?v=2497fef27c">
 <main>
 <header>
 <div><h1>Realm Stats</h1><p id="subtitle">SoS4-6105 · <time datetime="2026-12-31">31.12.2026</time></p></div>
-<button aria-label="View season map"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17"/></svg>View map</button>
+<div class="pageLinks"><a href="leadership/">674 leadership</a><button aria-label="View season map"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17"/></svg>View map</button></div>
 </header>
 <div class="realmFilters" aria-label="Comparison filters" role="group">
 <nav aria-label="Period">
@@ -448,7 +448,7 @@ $('table').onclick=event=>{
 }
 }
 buttons.forEach(b=>b.onclick=()=>show(b.dataset.kind))
-show('Daily')
+show('KvK')
 let previousDay=targetDay()
 setInterval(()=>{
  if(previousDay!==targetDay()){previousDay=targetDay();render(active)}

@@ -225,3 +225,11 @@ dialog img {width:100%;height:auto;margin-top:12px}
 #breakdown tbody button,#explorer tbody button {scroll-margin-top:calc(var(--filter-height,0px) + var(--context-height,0px) + var(--columns-height,0px) + 8px)}
 .scroll thead th:first-child {position:sticky;z-index:2}
 #breakdown thead button {scroll-margin-top:0}
+
+.pageLinks{display:flex;align-items:center;gap:18px}
+.pageLinks a{display:flex;align-items:center;min-height:44px;font-weight:600;color:var(--ink);text-decoration:none}
+.pageLinks a:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:540px){
+  header{position:relative;padding-bottom:38px}
+  .pageLinks a{position:absolute;left:0;bottom:-4px;font-size:14px}
+}
